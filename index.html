@@ -952,13 +952,18 @@
                         }
                     })
                 });
+                const data = await res.json();
+alert("Meta जवाब: " + JSON.stringify(data));
+
                 if (res.ok) {
                     showToast(`✅ ${member.name} को ऑटोमैटिक WhatsApp मैसेज चला गया!`);
                     return;
                 }
             } catch (e) {
                 console.warn('Meta API त्रुटि:', e);
+                alert("एरर: " + e.message);
             }
+
 
             
         }
