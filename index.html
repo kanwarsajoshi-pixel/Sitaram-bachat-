@@ -960,9 +960,7 @@
                 console.warn('Meta API त्रुटि:', e);
             }
 
-            const msg = `🙏 श्री सीताराम बचत एवं सहायता समूह\nनमस्ते ${member.name} जी (टोकन #${member.tokenNo}),\nआपकी माह ${s.activeMonth} की किश्त की निश्चित तारीख ${s.drawDay} तारीख है।\nदेय राशि: ₹${totalDue.toLocaleString('en-IN')}${lateInfo.penalty > 0 ? ` (लेट फीस ₹${lateInfo.penalty.toLocaleString('en-IN')} सहित)` : ''}\nUPI ID: ${s.upiId || '9166031751-3@ybl'}\nकृपया समय पर किश्त जमा कर टोकन ड्रॉ में शामिल हों। धन्यवाद!`;
-            const url = `https://wa.me/${targetPhone}?text=${encodeURIComponent(msg)}`;
-            window.open(url, '_blank');
+            
         }
 
         async function checkAutoScheduledReminders() {
