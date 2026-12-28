@@ -948,7 +948,14 @@
                             language: { code: 'hi' },
                             components: [{
                                 type: 'body',
-                                parameters: [{ type: 'text', text: String(member.name) }]
+                                parameters: [
+    { type: 'text', text: String(member.name) },
+    { type: 'text', text: String(s.installmentAmount || 0) },
+    { type: 'text', text: String(monthlyInt || 0) },
+    { type: 'text', text: String(lateInfo.penalty || 0) },
+    { type: 'text', text: String(totalDue || 0) }
+]
+
                             }]
                         }
                     })
