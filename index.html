@@ -1133,7 +1133,9 @@
                                 }
                             })
                             .catch((err) => {
-                                console.warn('Meta API error for', m.name, err);
+                                     alert("मैसेज क्यों रुका? असली कारण: " + (err.message || err));
+     
+    
                             });
                     }
                 }, idx * 500);
