@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>श्री सीताराम बचत एवं सहायता समूह</title>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
     <!-- PWA Meta Tags & Inline App Icon (रुपए ₹ का लोगो) -->
     <meta name="theme-color" content="#EA580C" />
@@ -168,24 +168,23 @@
 
     <!-- Main Container -->
     <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-5 space-y-5">
-<div id="live-announcement-box" class="p-4 rounded-3xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md text-xs sm:text-sm font-bold leading-relaxed text-center">
-    📢 अभी तक कोई नई सूचना नहीं है। टोकन निकलने या एडमिन द्वारा मैसेज भेजने पर वह यहाँ दिखेगा!
-</div>
-<div id="admin-notice-sender" class="hidden bg-white rounded-3xl p-4 border border-orange-200 card-shadow space-y-2.5">
-    <div class="text-xs font-extrabold text-orange-800 flex items-center gap-1.5">
-        <span>📢</span>
-        <span>सभी सदस्यों को लाइव मैसेज / सूचना भेजें</span>
-    </div>
-    <div class="flex gap-2">
-        <input type="text" id="admin-notice-input" placeholder="यहाँ अपना मैसेज लिखें..."
-            class="flex-1 px-3.5 py-2 rounded-2xl border border-orange-200 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-orange-400" />
-        <button type="button" onclick="sendAdminNotice()"
-            class="px-4 py-2 rounded-2xl bg-gradient-to-r from-orange-600 to-amber-500 text-white text-xs font-extrabold shadow-sm shrink-0">
-            भेजें
-        </button>
-    </div>
-</div>
-
+        <div id="live-announcement-box" class="p-4 rounded-3xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md text-xs sm:text-sm font-bold leading-relaxed text-center">
+            📢 अभी तक कोई नई सूचना नहीं है। टोकन निकलने या एडमिन द्वारा मैसेज भेजने पर वह यहाँ दिखेगा!
+        </div>
+        <div id="admin-notice-sender" class="hidden bg-white rounded-3xl p-4 border border-orange-200 card-shadow space-y-2.5">
+            <div class="text-xs font-extrabold text-orange-800 flex items-center gap-1.5">
+                <span>📢</span>
+                <span>सभी सदस्यों को लाइव मैसेज / सूचना भेजें</span>
+            </div>
+            <div class="flex gap-2">
+                <input type="text" id="admin-notice-input" placeholder="यहाँ अपना मैसेज लिखें..."
+                    class="flex-1 px-3.5 py-2 rounded-2xl border border-orange-200 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-orange-400" />
+                <button type="button" onclick="sendAdminNotice()"
+                    class="px-4 py-2 rounded-2xl bg-gradient-to-r from-orange-600 to-amber-500 text-white text-xs font-extrabold shadow-sm shrink-0">
+                    भेजें
+                </button>
+            </div>
+        </div>
 
         <!-- CUSTOMER VIEW (ONLY Installment Schedule & Token Schedule) -->
         <section id="view-customer" class="hidden space-y-5">
@@ -332,8 +331,8 @@
             </div>
             <div class="bg-white rounded-3xl p-5 border border-orange-100 card-shadow space-y-3">
                 <h3 class="font-bold text-gray-800 text-sm">पंजीकृत एवं अप्रूव्ड सदस्य सूची</h3>
-               <input type="text" id="member-search-input" oninput="renderMembersList()" placeholder="🔍 नाम, मोबाइल नंबर या टोकन # से खोजें..." class="w-full px-4 py-2.5 rounded-2xl border border-orange-200 bg-orange-50/40 text-sm outline-none focus:ring-2 focus:ring-orange-400" /> 
-            <div id="members-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                <input type="text" id="member-search-input" oninput="renderMembersList()" placeholder="🔍 नाम, मोबाइल नंबर या टोकन # से खोजें..." class="w-full px-4 py-2.5 rounded-2xl border border-orange-200 bg-orange-50/40 text-sm outline-none focus:ring-2 focus:ring-orange-400" />
+                <div id="members-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
             </div>
         </section>
 
@@ -497,20 +496,20 @@
         const STORAGE_KEY = 'sitaram_bachat_samuh_v2';
         let currentRole = null;
         const firebaseConfig = {
-  apiKey: "AIzaSyC0t40PsxOyyzV0uUv1PdUwGdANEMj1wnY",
-  authDomain: "shri-sitaram-bachat.firebaseapp.com",
-  projectId: "shri-sitaram-bachat",
-  storageBucket: "shri-sitaram-bachat.firebasestorage.app",
-  messagingSenderId: "326305815168",
-  appId: "1:326305815168:web:0450c34e7ff45825aa2465",
-  measurementId: "G-SJM75H8YVD"
-};
+            apiKey: "AIzaSyC0t40PsxOyyzV0uUv1PdUwGdANEMj1wnY",
+            authDomain: "shri-sitaram-bachat.firebaseapp.com",
+            projectId: "shri-sitaram-bachat",
+            storageBucket: "shri-sitaram-bachat.firebasestorage.app",
+            messagingSenderId: "326305815168",
+            appId: "1:326305815168:web:0450c34e7ff45825aa2465",
+            measurementId: "G-SJM75H8YVD"
+        };
 
-let db = null;
-if (window.firebase) {
-  if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-  db = firebase.firestore();
-}
+        let db = null;
+        if (window.firebase) {
+            if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+            db = firebase.firestore();
+        }
 
         let loggedCustomerId = null;
 
@@ -528,12 +527,8 @@ if (window.firebase) {
                 adminPhone: '9166031751',
                 adminPin: '1234'
             },
-            members: [
-                
-            ],
-            payments: [
-                
-            ]
+            members: [],
+            payments: []
         };
 
         function loadState() {
@@ -547,23 +542,22 @@ if (window.firebase) {
         }
 
         function saveState() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
-  if (db) {
-    db.collection('app_data').doc('main_state').set(appState, { merge: true }).catch(() => {});
-  }
-}
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+            if (db) {
+                db.collection('app_data').doc('main_state').set(appState, { merge: true }).catch(() => {});
+            }
+        }
 
-if (db) {
-  db.collection('app_data').doc('main_state').onSnapshot((doc) => {
-    if (doc.exists && doc.data()) {
-      appState = { ...appState, ...doc.data() };
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
-      if (typeof renderAll === 'function') renderAll();
-      if (typeof refreshAllUI === 'function') refreshAllUI();
-    }
-  });
-}
-
+        if (db) {
+            db.collection('app_data').doc('main_state').onSnapshot((doc) => {
+                if (doc.exists && doc.data()) {
+                    appState = { ...appState, ...doc.data(), settings: { ...appState.settings, ...(doc.data().settings || {}) } };
+                    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+                    if (typeof renderAll === 'function') renderAll();
+                    if (typeof refreshAllUI === 'function') refreshAllUI();
+                }
+            });
+        }
 
         function showToast(msg) {
             const box = document.getElementById('toast-box');
@@ -589,8 +583,8 @@ if (db) {
                 activeBtn.classList.remove('text-white');
             }
             const isAdmin = document.getElementById('header-role-subtitle')?.textContent.includes('एडमिन');
-document.getElementById('live-announcement-box')?.classList.toggle('hidden', isAdmin ? tabName !== 'dashboard' : false);
-document.getElementById('admin-notice-sender')?.classList.toggle('hidden', !(tabName === 'dashboard' && isAdmin));
+            document.getElementById('live-announcement-box')?.classList.toggle('hidden', isAdmin ? tabName !== 'dashboard' : false);
+            document.getElementById('admin-notice-sender')?.classList.toggle('hidden', !(tabName === 'dashboard' && isAdmin));
 
             refreshAllUI();
         }
@@ -734,7 +728,6 @@ document.getElementById('admin-notice-sender')?.classList.toggle('hidden', !(tab
             document.getElementById('cust-phone').textContent = 'मोबाइल: ' + member.phone;
             document.getElementById('cust-monthly-amt').textContent = '₹' + duePerMonth.toLocaleString('en-IN') + (monthlyInt > 0 ? ` (ब्याज ₹${monthlyInt})` : '');
 
-            // Check & Display In-App Reminder (5 days before, 1 day before, draw day, or late)
             const remBanner = document.getElementById('cust-reminder-banner');
             const remIcon = document.getElementById('cust-reminder-icon');
             const remTitle = document.getElementById('cust-reminder-title');
@@ -786,7 +779,7 @@ document.getElementById('admin-notice-sender')?.classList.toggle('hidden', !(tab
                     remTitle.textContent = title;
                     remMsg.textContent = msg;
                     remBanner.classList.remove('hidden');
-                    tryTriggerBrowserNotification(title, msg);
+                    if (typeof tryTriggerBrowserNotification === 'function') tryTriggerBrowserNotification(title, msg);
                 } else {
                     remBanner.classList.add('hidden');
                 }
@@ -930,37 +923,68 @@ document.getElementById('admin-notice-sender')?.classList.toggle('hidden', !(tab
             const monthlyInt = hasActiveLoan ? Math.round((member.loanAmount * s.interestRate) / 100) : 0;
             const lateInfo = getAutoLateInfo(member);
             const totalDue = s.installmentAmount + monthlyInt + lateInfo.penalty;
+            const cleanPhone = String(member.phone || '').replace(/\D/g, '').slice(-10);
+            const targetPhone = cleanPhone.length === 10 ? '91' + cleanPhone : cleanPhone;
+
+            const META_PHONE_NUMBER_ID = '1524787957390691';
+            const META_ACCESS_TOKEN = 'EAAaUvU5xuE0BTX8764OvX4goDJ2yTNS2qNtydejecmzf5n3znZCZCnpsaueBwYOpIrChscZAuammB1W4xah3zpENN111V1XcY0BzFFrZAHr2p2Qcepy5zbshtDXiIZB48HZCZAmUm8ZCS7ANXaiZBGQ9qGuZCvYloZClOwjJ19iuOr4tcbD2DyDM4vS5HfrLpvGVFTFOPZA7XaMSL4ZAC4Eg3I7ynZCVtzt7Joa14dJ55N5PLO3MAx9A6rCfcWjlPgi59vGjXv08ZBSzd6FXNd3ZBSsbsGgG';
 
             showToast(`${member.name} को WhatsApp रिमाइंडर भेजा जा रहा है...`);
 
             try {
-                const res = await fetch('/.netlify/functions/send-whatsapp', {
+                const res = await fetch(`https://graph.facebook.com/v20.0/${META_PHONE_NUMBER_ID}/messages`, {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: {
+                        'Authorization': `Bearer ${META_ACCESS_TOKEN}`,
+                        'Content-Type': 'application/json'
+                    },
                     body: JSON.stringify({
-                        phone: member.phone,
-                        name: member.name,
-                        tokenNo: member.tokenNo,
-                        month: s.activeMonth,
-                        amount: totalDue.toLocaleString('en-IN'),
-                        dueDate: `${s.drawDay || 5} तारीख`
+                        messaging_product: 'whatsapp',
+                        to: targetPhone,
+                        type: 'template',
+                        template: {
+                            name: 'kisht_reminder',
+                            language: { code: 'hi' },
+                            components: [{
+                                type: 'body',
+                                parameters: [{ type: 'text', text: String(member.name) }]
+                            }]
+                        }
                     })
                 });
-
-                const result = await res.json();
-                if (res.ok && result.success) {
+                if (res.ok) {
                     showToast(`✅ ${member.name} को ऑटोमैटिक WhatsApp मैसेज चला गया!`);
                     return;
                 }
-                console.warn('API Fallback:', result);
             } catch (e) {
-                console.warn('Netlify function अभी उपलब्ध नहीं, साधारण WhatsApp खुल रहा है:', e);
+                console.warn('Meta API त्रुटि:', e);
             }
 
-            // यदि API अभी सेट न हो या कोई त्रुटि आए, तो साधारण WhatsApp चैट खुल जाएगी
             const msg = `🙏 श्री सीताराम बचत एवं सहायता समूह\nनमस्ते ${member.name} जी (टोकन #${member.tokenNo}),\nआपकी माह ${s.activeMonth} की किश्त की निश्चित तारीख ${s.drawDay} तारीख है।\nदेय राशि: ₹${totalDue.toLocaleString('en-IN')}${lateInfo.penalty > 0 ? ` (लेट फीस ₹${lateInfo.penalty.toLocaleString('en-IN')} सहित)` : ''}\nUPI ID: ${s.upiId || '9166031751-3@ybl'}\nकृपया समय पर किश्त जमा कर टोकन ड्रॉ में शामिल हों। धन्यवाद!`;
-            const url = `https://wa.me/91${String(member.phone).replace(/\D/g, '').slice(-10)}?text=${encodeURIComponent(msg)}`;
+            const url = `https://wa.me/${targetPhone}?text=${encodeURIComponent(msg)}`;
             window.open(url, '_blank');
+        }
+
+        async function checkAutoScheduledReminders() {
+            const s = appState.settings;
+            const drawDay = parseInt(s.drawDay, 10) || 5;
+            const todayDate = new Date().getDate();
+            const diffDays = drawDay - todayDate;
+            if (diffDays !== 5 && diffDays !== 1 && diffDays !== 0) return;
+
+            const todayKey = 'auto_wa_sent_' + new Date().toISOString().slice(0, 10);
+            if (localStorage.getItem(todayKey)) return;
+
+            const unpaidMembers = appState.members.filter(m =>
+                m.status !== 'pending' &&
+                !appState.payments.some(p => p.memberId === m.id && Number(p.month) === Number(s.activeMonth))
+            );
+            if (!unpaidMembers.length) return;
+
+            localStorage.setItem(todayKey, '1');
+            for (const m of unpaidMembers) {
+                await sendWhatsAppReminder(m.id);
+            }
         }
 
         function submitCustomerPayment() {
@@ -1040,76 +1064,87 @@ document.getElementById('admin-notice-sender')?.classList.toggle('hidden', !(tab
         }
 
         function runTokenDraw() {
-    const activeMonth = Number(appState.settings.activeMonth || 1);
-    const drawDay = Number(appState.settings.drawDay || 5);
-    const todayDate = new Date().getDate();
-    const box = document.getElementById('draw-result-box');
+            const activeMonth = Number(appState.settings.activeMonth || 1);
+            const drawDay = Number(appState.settings.drawDay || 5);
+            const todayDate = new Date().getDate();
+            const box = document.getElementById('draw-result-box');
 
-    // 1. नियम: सिर्फ़ निश्चित तारीख को ही टोकन निकलेगा
-    if (todayDate !== drawDay) {
-        showToast(`आज टोकन की तारीख नहीं है! टोकन सिर्फ़ हर महीने की ${drawDay} तारीख को ही निकलेगा।`);
-        return;
-    }
+            if (todayDate !== drawDay) {
+                showToast(`आज टोकन की तारीख नहीं है! टोकन सिर्फ़ हर महीने की ${drawDay} तारीख को ही निकलेगा।`);
+                return;
+            }
 
-    // 2. नियम: एक महीने में सिर्फ़ एक ही टोकन निकलते ही लॉक
-    const alreadyDrawn = appState.members.find(m => Number(m.drawnMonth) === activeMonth);
-    if (alreadyDrawn) {
-        showToast(`माह ${activeMonth} का टोकन पहले ही "${alreadyDrawn.name}" के नाम निकल चुका है। अब ड्रॉ लॉक है!`);
-        if (box) {
-            box.classList.remove('hidden');
-            box.textContent = `🔒 माह ${activeMonth} लॉक है — विजेता: ${alreadyDrawn.name} (टोकन #${alreadyDrawn.tokenNo})`;
+            const alreadyDrawn = appState.members.find(m => Number(m.drawnMonth) === activeMonth);
+            if (alreadyDrawn) {
+                showToast(`माह ${activeMonth} का टोकन पहले ही "${alreadyDrawn.name}" के नाम निकल चुका है। अब ड्रॉ लॉक है!`);
+                if (box) {
+                    box.classList.remove('hidden');
+                    box.textContent = `🔒 माह ${activeMonth} लॉक है — विजेता: ${alreadyDrawn.name} (टोकन #${alreadyDrawn.tokenNo})`;
+                }
+                return;
+            }
+
+            const eligible = appState.members.filter(m => {
+                if (m.tokenDrawn) return false;
+                const hasPaid = appState.payments.some(
+                    p => p.memberId === m.id && Number(p.month) === activeMonth
+                );
+                return hasPaid;
+            });
+
+            if (!eligible.length) {
+                showToast('कोई भी योग्य सदस्य नहीं मिला! सिर्फ़ उन्हीं का टोकन निकल सकता है जिनकी इस महीने की किश्त जमा है।');
+                return;
+            }
+
+            const winner = eligible[Math.floor(Math.random() * eligible.length)];
+            winner.tokenDrawn = true;
+            winner.drawnMonth = activeMonth;
+            winner.drawDate = new Date().toLocaleDateString('hi-IN');
+
+            appState.lastAnnouncement = `🎉 बधाई हो! माह ${activeMonth} का लकी टोकन ${winner.name} जी (टोकन #${winner.tokenNo}) के नाम निकला है।`;
+            saveState();
+
+            if (box) {
+                box.classList.remove('hidden');
+                box.textContent = `🎉 बधाई हो! विजेता: ${winner.name} (टोकन #${winner.tokenNo})`;
+            }
+            refreshAllUI();
+            showToast(`टोकन विजेता: ${winner.name}!`);
+
+            // विजेता को सीधा Meta WhatsApp API से ऑटो बधाई मैसेज (बिना कोई पेज खोले)
+            const META_PHONE_NUMBER_ID = '1524787957390691';
+            const META_ACCESS_TOKEN = 'EAAaUvU5xuE0BTX8764OvX4goDJ2yTNS2qNtydejecmzf5n3znZCZCnpsaueBwYOpIrChscZAuammB1W4xah3zpENN111V1XcY0BzFFrZAHr2p2Qcepy5zbshtDXiIZB48HZCZAmUm8ZCS7ANXaiZBGQ9qGuZCvYloZClOwjJ19iuOr4tcbD2DyDM4vS5HfrLpvGVFTFOPZA7XaMSL4ZAC4Eg3I7ynZCVtzt7Joa14dJ55N5PLO3MAx9A6rCfcWjlPgi59vGjXv08ZBSzd6FXNd3ZBSsbsGgG';
+
+            if (winner.phone) {
+                const cleanPhone = String(winner.phone).replace(/\D/g, '').slice(-10);
+                fetch(`https://graph.facebook.com/v20.0/${META_PHONE_NUMBER_ID}/messages`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${META_ACCESS_TOKEN}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        messaging_product: 'whatsapp',
+                        to: '91' + cleanPhone,
+                        type: 'template',
+                        template: {
+                            name: 'kisht_reminder',
+                            language: { code: 'hi' },
+                            components: [{
+                                type: 'body',
+                                parameters: [{ type: 'text', text: `${winner.name} जी, बधाई हो! माह ${activeMonth} का लकी टोकन आपके नाम निकला है।` }]
+                            }]
+                        }
+                    })
+                })
+                .then(res => {
+                    if (res.ok) showToast(`✅ ${winner.name} जी को ऑटोमैटिक WhatsApp बधाई चली गई!`);
+                    else showToast(`मैसेज भेजने में समस्या आई (Meta Token चेक करें)।`);
+                })
+                .catch(() => showToast('इंटरनेट या Meta API में समस्या आई।'));
+            }
         }
-        return;
-    }
-
-    // 3. नियम: सिर्फ़ उन्हीं का टोकन निकलेगा जिनकी इस महीने की किश्त जमा है
-    const eligible = appState.members.filter(m => {
-        if (m.tokenDrawn) return false;
-        const hasPaid = appState.payments.some(
-            p => p.memberId === m.id && Number(p.month) === activeMonth
-        );
-        return hasPaid;
-    });
-
-    if (!eligible.length) {
-        showToast('कोई भी योग्य सदस्य नहीं मिला! सिर्फ़ उन्हीं का टोकन निकल सकता है जिनकी इस महीने की किश्त जमा है।');
-        return;
-    }
-
-    // रैंडम विजेता चुनें
-    const winner = eligible[Math.floor(Math.random() * eligible.length)];
-    winner.tokenDrawn = true;
-    winner.drawnMonth = activeMonth;
-    winner.drawDate = new Date().toLocaleDateString('hi-IN');
-
-    // सेव करें (Firebase में भी तुरंत सिंक होगा)
-    appState.lastAnnouncement = `🎉 बधाई हो! माह ${activeMonth} का लकी टोकन ${winner.name} जी (टोकन #${winner.tokenNo}) के नाम निकला है।`;
-    
-    saveState();
-
-    if (box) {
-        box.classList.remove('hidden');
-        box.textContent = `🎉 बधाई हो! विजेता: ${winner.name} (टोकन #${winner.tokenNo})`;
-    }
-    refreshAllUI();
-    showToast(`टोकन विजेता: ${winner.name}!`);
-
-    // 4. नियम: विजेता को बधाई और बाकी सदस्यों के लिए सूचना मैसेज
-    const winnerMsg = `🎉 बधाई हो ${winner.name} जी!\n\nश्री सीताराम बचत एवं सहायता समूह के माह ${activeMonth} का लकी टोकन आपके नाम निकला है।\nकृपया एडमिन से संपर्क कर अपनी राशि प्राप्त करें। 🙏`;
-    const groupMsg = `📢 *श्री सीताराम बचत समूह - टोकन सूचना*\n\nमाह ${activeMonth} का लकी टोकन आज *${winner.name}* जी (टोकन #${winner.tokenNo}) के नाम निकला है। सभी सदस्यों को धन्यवाद, अगली किश्त समय पर जमा करें! 🙏`;
-
-    // विजेता के WhatsApp पर बधाई मैसेज
-    if (winner.phone && confirm(`${winner.name} जी को WhatsApp पर बधाई मैसेज भेजें?`)) {
-        const cleanPhone = String(winner.phone).replace(/\D/g, '').slice(-10);
-        window.open(`https://wa.me/91${cleanPhone}?text=${encodeURIComponent(winnerMsg)}`, '_blank');
-    }
-
-    // बाकी सभी सदस्यों को (WhatsApp ग्रुप/शेयर) सूचना
-    if (confirm('क्या बाकी सभी सदस्यों को WhatsApp ग्रुप में टोकन की सूचना भेजें?')) {
-        window.open(`https://wa.me/?text=${encodeURIComponent(groupMsg)}`, '_blank');
-    }
-}
-
 
         function recordPayment(e) {
             e.preventDefault();
@@ -1165,31 +1200,31 @@ document.getElementById('admin-notice-sender')?.classList.toggle('hidden', !(tab
             refreshAllUI();
             showToast('सभी नियम व सेटिंग्स सेव कर दी गईं!');
         }
-function sendAdminNotice() {
-    const input = document.getElementById('admin-notice-input');
-    const msg = (input?.value || '').trim();
-    if (!msg) {
-        showToast('कृपया पहले कोई मैसेज लिखें!');
-        return;
-    }
-    appState.lastAnnouncement = '📢 ' + msg;
-    saveState();
-    refreshAllUI();
-    input.value = '';
-    showToast('मैसेज सभी सदस्यों को लाइव भेज दिया गया!');
-}
+
+        function sendAdminNotice() {
+            const input = document.getElementById('admin-notice-input');
+            const msg = (input?.value || '').trim();
+            if (!msg) {
+                showToast('कृपया पहले कोई मैसेज लिखें!');
+                return;
+            }
+            appState.lastAnnouncement = '📢 ' + msg;
+            saveState();
+            refreshAllUI();
+            input.value = '';
+            showToast('मैसेज सभी सदस्यों को लाइव भेज दिया गया!');
+        }
 
         function refreshAllUI() {
-        const annBox = document.getElementById('live-announcement-box');
-if (annBox && appState.lastAnnouncement) {
-    annBox.textContent = appState.lastAnnouncement;
-}
-const senderBox = document.getElementById('admin-notice-sender');
-const isDashActive = !document.getElementById('view-dashboard')?.classList.contains('hidden');
-const isAdminNow = (typeof currentRole !== 'undefined' && currentRole === 'admin');
-if (annBox) annBox.classList.toggle('hidden', isAdminNow && !isDashActive);
-if (senderBox) senderBox.classList.toggle('hidden', !(isAdminNow && isDashActive));
-
+            const annBox = document.getElementById('live-announcement-box');
+            if (annBox && appState.lastAnnouncement) {
+                annBox.textContent = appState.lastAnnouncement;
+            }
+            const senderBox = document.getElementById('admin-notice-sender');
+            const isDashActive = !document.getElementById('view-dashboard')?.classList.contains('hidden');
+            const isAdminNow = (typeof currentRole !== 'undefined' && currentRole === 'admin');
+            if (annBox) annBox.classList.toggle('hidden', isAdminNow && !isDashActive);
+            if (senderBox) senderBox.classList.toggle('hidden', !(isAdminNow && isDashActive));
 
             const s = appState.settings;
             const approvedMembers = appState.members.filter(m => m.status !== 'pending');
@@ -1204,7 +1239,6 @@ if (senderBox) senderBox.classList.toggle('hidden', !(isAdminNow && isDashActive
             document.getElementById('stat-loan').textContent = '₹' + totalLoan.toLocaleString('en-IN');
             document.getElementById('stat-drawn').textContent = `${totalDrawn} / ${s.durationMonths}`;
 
-            // Render Pending Approvals Box
             const pendingBox = document.getElementById('pending-approvals-box');
             const pendingList = document.getElementById('pending-members-list');
             const pendingBadge = document.getElementById('pending-count-badge');
@@ -1225,7 +1259,7 @@ if (senderBox) senderBox.classList.toggle('hidden', !(isAdminNow && isDashActive
                     </div>`).join('');
             }
 
-                            const _q = (document.getElementById('member-search-input')?.value || '').trim().toLowerCase();
+            const _q = (document.getElementById('member-search-input')?.value || '').trim().toLowerCase();
             const _filtered = approvedMembers.filter(m =>
                 m.name.toLowerCase().includes(_q) ||
                 String(m.phone).includes(_q) ||
@@ -1252,11 +1286,6 @@ if (senderBox) senderBox.classList.toggle('hidden', !(isAdminNow && isDashActive
                     </div>
                 </div>`;
             }).join(' ') : `<div class="col-span-full text-center text-xs text-gray-500 py-4">कोई सदस्य नहीं मिला।</div>`;
-                        
-        
-
-
-        
 
             const opts = approvedMembers.map(m => `<option value="${m.id}">#${m.tokenNo} - ${m.name}</option>`).join('');
             document.getElementById('pay-member').innerHTML = opts;
@@ -1290,7 +1319,6 @@ if (senderBox) senderBox.classList.toggle('hidden', !(isAdminNow && isDashActive
             if (setAdminPhoneEl) setAdminPhoneEl.value = s.adminPhone || '9166031751';
             document.getElementById('set-admin-pin').value = s.adminPin || '1234';
 
-            // Update Token Draw Button Lock Status (Only on fixed Draw Day)
             const drawBtn = document.getElementById('btn-run-token-draw');
             const lockNote = document.getElementById('draw-date-lock-note');
             if (drawBtn && lockNote) {
@@ -1316,8 +1344,10 @@ if (senderBox) senderBox.classList.toggle('hidden', !(isAdminNow && isDashActive
         document.addEventListener('DOMContentLoaded', () => {
             loadState();
             refreshAllUI();
+            checkAutoScheduledReminders();
         });
-                function renderMembersList() {
+
+        function renderMembersList() {
             refreshAllUI();
         }
 
@@ -1345,6 +1375,7 @@ if (senderBox) senderBox.classList.toggle('hidden', !(isAdminNow && isDashActive
             saveState();
             refreshAllUI();
         }
+
         function openMemberMonthsModal(memberId) {
             const m = appState.members.find(x => x.id === memberId);
             if (!m) return;
@@ -1375,7 +1406,6 @@ if (senderBox) senderBox.classList.toggle('hidden', !(isAdminNow && isDashActive
                     <button type="button" onclick="document.getElementById('quick-months-modal').remove()" class="w-full py-2 rounded-xl bg-orange-600 text-white text-xs font-bold">बंद करें</button>
                 </div>`;
         }
-
     </script>
 </body>
 </html>
