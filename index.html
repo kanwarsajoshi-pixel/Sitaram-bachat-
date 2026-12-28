@@ -1063,88 +1063,36 @@
             showToast(`${member.name} को सूची से हटा दिया गया।`);
         }
 
-        function runTokenDraw() {
-            const activeMonth = Number(appState.settings.activeMonth || 1);
-            const drawDay = Number(appState.settings.drawDay || 5);
-            const todayDate = new Date().getDate();
+                function runTokenDraw() {
+            const eligible = appState.members.filter(m => !m.tokenDrawn);
             const box = document.getElementById('draw-result-box');
-
-            if (todayDate !== drawDay) {
-                showToast(`आज टोकन की तारीख नहीं है! टोकन सिर्फ़ हर महीने की ${drawDay} तारीख को ही निकलेगा।`);
-                return;
-            }
-
-            const alreadyDrawn = appState.members.find(m => Number(m.drawnMonth) === activeMonth);
-            if (alreadyDrawn) {
-                showToast(`माह ${activeMonth} का टोकन पहले ही "${alreadyDrawn.name}" के नाम निकल चुका है। अब ड्रॉ लॉक है!`);
-                if (box) {
-                    box.classList.remove('hidden');
-                    box.textContent = `🔒 माह ${activeMonth} लॉक है — विजेता: ${alreadyDrawn.name} (टोकन #${alreadyDrawn.tokenNo})`;
-                }
-                return;
-            }
-
-            const eligible = appState.members.filter(m => {
-                if (m.tokenDrawn) return false;
-                const hasPaid = appState.payments.some(
-                    p => p.memberId === m.id && Number(p.month) === activeMonth
-                );
-                return hasPaid;
-            });
-
             if (!eligible.length) {
-                showToast('कोई भी योग्य सदस्य नहीं मिला! सिर्फ़ उन्हीं का टोकन निकल सकता है जिनकी इस महीने की किश्त जमा है।');
+                showToast('सभी सदस्यों का टोकन निकल चुका है!');
                 return;
             }
-
             const winner = eligible[Math.floor(Math.random() * eligible.length)];
             winner.tokenDrawn = true;
-            winner.drawnMonth = activeMonth;
-            winner.drawDate = new Date().toLocaleDateString('hi-IN');
-
-            appState.lastAnnouncement = `🎉 बधाई हो! माह ${activeMonth} का लकी टोकन ${winner.name} जी (टोकन #${winner.tokenNo}) के नाम निकला है।`;
             saveState();
-
-            if (box) {
-                box.classList.remove('hidden');
-                box.textContent = `🎉 बधाई हो! विजेता: ${winner.name} (टोकन #${winner.tokenNo})`;
-            }
+            box.classList.remove('hidden');
+            box.textContent = `🎉 बधाई हो! विजेता: ${winner.name} (टोकन #${winner.tokenNo})`;
             refreshAllUI();
-            showToast(`टोकन विजेता: ${winner.name}!`);
+            showToast(`टोकन विजेता: ${winner.name}! बधाई मैसेज भेजा जा रहा है...`);
 
-            // विजेता को सीधा Meta WhatsApp API से ऑटो बधाई मैसेज (बिना कोई पेज खोले)
-            const META_PHONE_NUMBER_ID = '1524787957390691';
-            const META_ACCESS_TOKEN = 'EAAaUvU5xuE0BTX8764OvX4goDJ2yTNS2qNtydejecmzf5n3znZCZCnpsaueBwYOpIrChscZAuammB1W4xah3zpENN111V1XcY0BzFFrZAHr2p2Qcepy5zbshtDXiIZB48HZCZAmUm8ZCS7ANXaiZBGQ9qGuZCvYloZClOwjJ19iuOr4tcbD2DyDM4vS5HfrLpvGVFTFOPZA7XaMSL4ZAC4Eg3I7ynZCVtzt7Joa14dJ55N5PLO3MAx9A6rCfcWjlPgi59vGjXv08ZBSzd6FXNd3ZBSsbsGgG';
+            // टोकन निकलते ही विजेता को सीधा Meta WhatsApp API से ऑटोमैटिक बधाई मैसेज भेजें
+            const cleanPhone = String(winner.phone || '').replace(/\D/g, '').slice(-10);
+            const targetPhone = cleanPhone.length === 10 ? '91' + cleanPhone : cleanPhone;
+            const activeMo = Number(appState.settings.activeMonth || 1);
+            const monthlyAmt = Number(appState.settings.monthlyAmount || 5000);
 
-            if (winner.phone) {
-                const cleanPhone = String(winner.phone).replace(/\D/g, '').slice(-10);
-                fetch(`https://graph.facebook.com/v20.0/${META_PHONE_NUMBER_ID}/messages`, {
-                    method: 'POST',
-                    headers: {
-                        'Authorization': `Bearer ${META_ACCESS_TOKEN}`,
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        messaging_product: 'whatsapp',
-                        to: '91' + cleanPhone,
-                        type: 'template',
-                        template: {
-                            name: 'kisht_reminder',
-                            language: { code: 'hi' },
-                            components: [{
-                                type: 'body',
-                                parameters: [{ type: 'text', text: `${winner.name} जी, बधाई हो! माह ${activeMonth} का लकी टोकन आपके नाम निकला है।` }]
-                            }]
-                        }
-                    })
+            sendMetaWhatsAppTemplate(targetPhone, winner.name, activeMo, monthlyAmt)
+                .then(() => {
+                    showToast(`✅ ${winner.name} को ऑटोमैटिक बधाई मैसेज चला गया!`);
                 })
-                .then(res => {
-                    if (res.ok) showToast(`✅ ${winner.name} जी को ऑटोमैटिक WhatsApp बधाई चली गई!`);
-                    else showToast(`मैसेज भेजने में समस्या आई (Meta Token चेक करें)।`);
-                })
-                .catch(() => showToast('इंटरनेट या Meta API में समस्या आई।'));
-            }
+                .catch((err) => {
+                    alert("बधाई मैसेज भेजने में Meta API एरर:\n" + err.message);
+                });
         }
+
 
         function recordPayment(e) {
             e.preventDefault();
