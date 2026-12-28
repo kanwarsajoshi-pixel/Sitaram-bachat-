@@ -949,11 +949,12 @@
                             components: [{
                                 type: 'body',
                                 parameters: [
-    { type: 'text', text: String(member.name) },
-    { type: 'text', text: String(s.installmentAmount || 0) },
-    { type: 'text', text: String(monthlyInt || 0) },
-    { type: 'text', text: String(lateInfo.penalty || 0) },
-    { type: 'text', text: String(totalDue || 0) }
+{ type: 'text', text: String(member.name || 'सदस्य') },
+{ type: 'text', text: String(member.tokenNo || '-') },
+{ type: 'text', text: String(s.activeMonth || 1) },
+{ type: 'text', text: String(s.installmentAmount || 0) },
+{ type: 'text', text: String(s.drawDay || '-') }
+
 ]
 
                             }]
@@ -1164,32 +1165,20 @@
             refreshAllUI();
             showToast(`विजेता: ${winner.name}! सभी सदस्यों को Meta WhatsApp से मैसेज भेजे जा रहे हैं...`);
 
-            // 5. विजेता + बाकी सभी अप्रूव्ड सदस्यों को सीधा Meta WhatsApp API से ऑटोमैटिक मैसेज भेजें
-            const notifyList = appState.members.filter(m => m.status !== 'pending' && m.approved !== false);
-            let sentCount = 0;
-            notifyList.forEach((m, idx) => {
-                setTimeout(() => {
-                    const cleanPhone = String(m.phone || '').replace(/\D/g, '').slice(-10);
-                    if (cleanPhone.length === 10) {
-                        const targetPhone = '91' + cleanPhone;
-                        const label = m.id === winner.id
-                            ? `${m.name} (🎉 विजेता!)`
-                            : `${m.name} (विजेता: ${winner.name})`;
-                        sendMetaWhatsAppTemplate(targetPhone, label, activeMo, monthlyAmt)
-                            .then(() => {
-                                sentCount++;
-                                if (sentCount === notifyList.length) {
-                                    showToast(`✅ सभी ${sentCount} सदस्यों को ऑटोमैटिक मैसेज चले गए!`);
-                                }
-                            })
-                            .catch((err) => {
-                                     alert("मैसेज क्यों रुका? असली कारण: " + (err.message || err));
-     
-    
-                            });
-                    }
-                }, idx * 500);
-            });
+            
+                    // 5. विजेता को असली Meta API से 'token_winner' बधाई मैसेज भेजें
+            const winPhoneRaw = String(winner.phone || '').replace(/\D/g, '').slice(-10);
+            if (winPhoneRaw.length === 10) {
+                const winPhone = '91' + winPhoneRaw;
+                const winText = `🎉 हार्दिक बधाई ${winner.name} जी! श्री सीताराम बचत एवं सहायता समूह के माह ${activeMo} के टोकन ड्रॉ में आपका टोकन #${winner.tokenNo} निकला है।`;
+                sendMetaWinnerMessage(winPhone, winner.name, activeMo, winner.tokenNo, winText)
+                    .then(() => showToast(`✅ विजेता ${winner.name} को बधाई मैसेज भेज दिया गया!`))
+                    .catch((err) => {
+                        console.warn('Winner msg error:', err);
+                        showToast(`⚠️ बधाई मैसेज भेजने में त्रुटि: ${err.message}`);
+                    });
+            }
+
         }
    
 
