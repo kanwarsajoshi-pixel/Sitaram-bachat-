@@ -1063,7 +1063,7 @@
             showToast(`${member.name} को सूची से हटा दिया गया।`);
         }
 
-                function runTokenDraw() {
+                        function runTokenDraw() {
             const eligible = appState.members.filter(m => !m.tokenDrawn);
             const box = document.getElementById('draw-result-box');
             if (!eligible.length) {
@@ -1076,22 +1076,37 @@
             box.classList.remove('hidden');
             box.textContent = `🎉 बधाई हो! विजेता: ${winner.name} (टोकन #${winner.tokenNo})`;
             refreshAllUI();
-            showToast(`टोकन विजेता: ${winner.name}! बधाई मैसेज भेजा जा रहा है...`);
+            showToast(`विजेता: ${winner.name}! सभी सदस्यों को मैसेज भेजे जा रहे हैं...`);
 
-            // टोकन निकलते ही विजेता को सीधा Meta WhatsApp API से ऑटोमैटिक बधाई मैसेज भेजें
-            const cleanPhone = String(winner.phone || '').replace(/\D/g, '').slice(-10);
-            const targetPhone = cleanPhone.length === 10 ? '91' + cleanPhone : cleanPhone;
             const activeMo = Number(appState.settings.activeMonth || 1);
             const monthlyAmt = Number(appState.settings.monthlyAmount || 5000);
 
-            sendMetaWhatsAppTemplate(targetPhone, winner.name, activeMo, monthlyAmt)
-                .then(() => {
-                    showToast(`✅ ${winner.name} को ऑटोमैटिक बधाई मैसेज चला गया!`);
-                })
-                .catch((err) => {
-                    alert("बधाई मैसेज भेजने में Meta API एरर:\n" + err.message);
-                });
+            // सभी सदस्यों (विजेता + बाकी सभी) को सीधा Meta WhatsApp API से ऑटोमैटिक मैसेज भेजें
+            let sentCount = 0;
+            const total = appState.members.length;
+            appState.members.forEach((m, idx) => {
+                setTimeout(() => {
+                    const cleanPhone = String(m.phone || '').replace(/\D/g, '').slice(-10);
+                    if (cleanPhone.length === 10) {
+                        const targetPhone = '91' + cleanPhone;
+                        const label = m.id === winner.id
+                            ? `${m.name} (🎉 विजेता!)`
+                            : `${m.name} (विजेता: ${winner.name})`;
+                        sendMetaWhatsAppTemplate(targetPhone, label, activeMo, monthlyAmt)
+                            .then(() => {
+                                sentCount++;
+                                if (sentCount === total) {
+                                    showToast(`✅ सभी ${sentCount} सदस्यों को ऑटोमैटिक मैसेज चले गए!`);
+                                }
+                            })
+                            .catch((err) => {
+                                console.warn('Meta API error for', m.name, err);
+                            });
+                    }
+                }, idx * 500);
+            });
         }
+
 
 
         function recordPayment(e) {
