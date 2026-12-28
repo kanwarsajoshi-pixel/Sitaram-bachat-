@@ -1061,28 +1061,63 @@
             showToast(`${member.name} को सूची से हटा दिया गया।`);
         }
 
-                        function runTokenDraw() {
-            const eligible = appState.members.filter(m => !m.tokenDrawn);
-            const box = document.getElementById('draw-result-box');
-            if (!eligible.length) {
-                showToast('सभी सदस्यों का टोकन निकल चुका है!');
-                return;
-            }
-            const winner = eligible[Math.floor(Math.random() * eligible.length)];
-            winner.tokenDrawn = true;
-            saveState();
-            box.classList.remove('hidden');
-            box.textContent = `🎉 बधाई हो! विजेता: ${winner.name} (टोकन #${winner.tokenNo})`;
-            refreshAllUI();
-            showToast(`विजेता: ${winner.name}! सभी सदस्यों को मैसेज भेजे जा रहे हैं...`);
-
+                
+        function runTokenDraw() {
             const activeMo = Number(appState.settings.activeMonth || 1);
             const monthlyAmt = Number(appState.settings.monthlyAmount || 5000);
+            const drawDay = Number(appState.settings.drawDay || 5);
+            const todayDate = new Date().getDate();
+            const box = document.getElementById('draw-result-box');
 
-            // सभी सदस्यों (विजेता + बाकी सभी) को सीधा Meta WhatsApp API से ऑटोमैटिक मैसेज भेजें
+            // 1. तारीख जांचें
+            if (todayDate !== drawDay) {
+                showToast(`आज टोकन ड्रॉ की तारीख नहीं है! ड्रॉ हर माह की ${drawDay} तारीख को ही निकलेगा।`);
+                return;
+            }
+
+            // 2. एक माह में सिर्फ़ 1 ही टोकन (लॉक)
+            const alreadyDrawn = appState.members.find(m => Number(m.drawnMonth) === activeMo);
+            if (alreadyDrawn) {
+                showToast(`माह ${activeMo} का टोकन पहले ही निकल चुका है!`);
+                if (box) {
+                    box.classList.remove('hidden');
+                    box.textContent = `🔒 माह ${activeMo} का विजेता पहले ही घोषित: ${alreadyDrawn.name} (टोकन #${alreadyDrawn.tokenNo})`;
+                }
+                return;
+            }
+
+            // 3. सिर्फ़ अप्रूव्ड + जिनका पहले टोकन नहीं निकला + जिनकी इस माह की किश्त जमा है
+            const eligible = appState.members.filter(m => {
+                if (m.status === 'pending' || m.approved === false) return false;
+                if (m.tokenDrawn) return false;
+                const paidThisMonth = appState.payments.some(
+                    p => p.memberId === m.id && Number(p.month) === activeMo
+                );
+                return paidThisMonth;
+            });
+
+            if (!eligible.length) {
+                showToast(`माह ${activeMo} के लिए कोई भी योग्य सदस्य (अप्रूव्ड + किश्त जमा) नहीं है!`);
+                return;
+            }
+
+            // 4. विजेता चुनें और सही माह (drawnMonth) सेव करें
+            const winner = eligible[Math.floor(Math.random() * eligible.length)];
+            winner.tokenDrawn = true;
+            winner.drawnMonth = activeMo;
+            saveState();
+
+            if (box) {
+                box.classList.remove('hidden');
+                box.textContent = `🎉 बधाई हो! माह ${activeMo} विजेता: ${winner.name} (टोकन #${winner.tokenNo})`;
+            }
+            refreshAllUI();
+            showToast(`विजेता: ${winner.name}! सभी सदस्यों को Meta WhatsApp से मैसेज भेजे जा रहे हैं...`);
+
+            // 5. विजेता + बाकी सभी अप्रूव्ड सदस्यों को सीधा Meta WhatsApp API से ऑटोमैटिक मैसेज भेजें
+            const notifyList = appState.members.filter(m => m.status !== 'pending' && m.approved !== false);
             let sentCount = 0;
-            const total = appState.members.length;
-            appState.members.forEach((m, idx) => {
+            notifyList.forEach((m, idx) => {
                 setTimeout(() => {
                     const cleanPhone = String(m.phone || '').replace(/\D/g, '').slice(-10);
                     if (cleanPhone.length === 10) {
@@ -1093,7 +1128,7 @@
                         sendMetaWhatsAppTemplate(targetPhone, label, activeMo, monthlyAmt)
                             .then(() => {
                                 sentCount++;
-                                if (sentCount === total) {
+                                if (sentCount === notifyList.length) {
                                     showToast(`✅ सभी ${sentCount} सदस्यों को ऑटोमैटिक मैसेज चले गए!`);
                                 }
                             })
@@ -1104,6 +1139,7 @@
                 }, idx * 500);
             });
         }
+   
 
 
 
