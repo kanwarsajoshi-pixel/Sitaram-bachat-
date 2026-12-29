@@ -1,137 +1,162 @@
 <!doctype html>
 <html lang="hi">
-
-
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#b94b08">
 <title>श्री सीताराम बचत समूह</title>
 <style>
 :root{--saffron:#c65308;--gold:#f3b52b;--cream:#fff8e9;--ink:#3c2414;--green:#18794e;--red:#b42318}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff0cf,#fffaf0);font-family:system-ui,"Noto Sans Devanagari",sans-serif;color:var(--ink)}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(145deg,#fff0cf,#fffaf0);font-family:system-ui,"Noto Sans Devanagari",sans-serif;color:var(--ink)}
 header{background:linear-gradient(120deg,#a93606,#e87512);color:white;padding:18px 16px 22px;text-align:center;box-shadow:0 3px 12px #8d390044}
 .logo{margin:auto;width:58px;height:58px;border:2px solid #ffd778;border-radius:50%;display:grid;place-items:center;font-size:30px;background:#fff2d1;color:#a93606}
-h1{font-size:22px;margin:8px 0 2px}header small{opacity:.9}
-main{max-width:900px;margin:18px auto;padding:0 12px 40px}.card{background:#fff;border:1px solid #f0d7aa;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 5px 18px #6b3b1110}
-h2{font-size:18px;color:#a63e06;margin:0 0 12px}.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}
-label{display:block;font-size:13px;font-weight:650;margin:8px 0 4px}input,select,textarea{width:100%;border:1px solid #dfc49c;border-radius:9px;padding:10px;background:#fffdf8;font:inherit;color:var(--ink)}button{border:0;border-radius:10px;padding:10px 14px;background:var(--saffron);color:white;font-weight:700;font:inherit;cursor:pointer;margin:5px 3px 2px}button.alt{background:#76502e}button.green{background:var(--green)}button.red{background:var(--red)}button.light{background:#fff0d0;color:#8b3908;border:1px solid #e8c27c}
-nav{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}nav button{font-size:13px;padding:8px 10px;margin:0}.hidden{display:none!important}.muted{color:#806c55;font-size:13px}.pill{display:inline-block;border-radius:30px;padding:3px 9px;background:#fff0d0;color:#8b3908;font-size:12px}.ok{color:var(--green);font-weight:700}.bad{color:var(--red);font-weight:700}
-table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid #f0e1c8;text-align:left;padding:8px 5px;vertical-align:top}th{color:#8b3908;background:#fff8eb}
-.stat{background:#fff4dc;border-radius:12px;padding:12px;text-align:center}.stat b{display:block;font-size:22px;color:#a63e06}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.notice{background:#fff6dd;border-left:4px solid var(--gold);padding:10px;border-radius:8px;font-size:13px}.actions{white-space:nowrap}
+h1{font-size:22px;margin:8px 0 2px}
+header small{opacity:.9}
+main{max-width:900px;margin:18px auto;padding:0 12px 40px}
+.card{background:#fff;border:1px solid #f0d7aa;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 5px 18px #6b3b1110}
+h2{font-size:18px;color:#a63e06;margin:0 0 12px}
+.row{display:flex;gap:9px;flex-wrap:wrap}
+.row>*{flex:1;min-width:130px}
+label{display:block;font-size:13px;font-weight:650;margin:8px 0 4px}
+input,select,textarea{width:100%;border:1px solid #dfc49c;border-radius:9px;padding:10px;background:#fffdf8;font:inherit;color:var(--ink)}
+button{border:0;border-radius:10px;padding:10px 14px;background:var(--saffron);color:white;font-weight:700;font:inherit;cursor:pointer;margin:5px 3px 2px}
+button.alt{background:#76502e}
+button.green{background:var(--green)}
+button.red{background:var(--red)}
+button.light{background:#fff0d0;color:#8b3908;border:1px solid #e8c27c}
+nav{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}
+nav button{font-size:13px;padding:8px 10px;margin:0}
+.hidden{display:none!important}
+.muted{color:#806c55;font-size:13px}
+.pill{display:inline-block;border-radius:30px;padding:3px 9px;background:#fff0d0;color:#8b3908;font-size:12px}
+.ok{color:var(--green);font-weight:700}
+.bad{color:var(--red);font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:13px}
+td,th{border-bottom:1px solid #f0e1c8;text-align:left;padding:8px 5px;vertical-align:top}
+th{color:#8b3908;background:#fff8eb}
+.stat{background:#fff4dc;border-radius:12px;padding:12px;text-align:center}
+.stat b{display:block;font-size:22px;color:#a63e06}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.notice{background:#fff6dd;border-left:4px solid var(--gold);padding:10px;border-radius:8px;font-size:13px;margin-bottom:10px}
+.m-card{background:#fffdf7;border:1px solid #f0dfc4;border-radius:12px;padding:12px;margin-bottom:10px;box-shadow:0 2px 6px rgba(166,62,6,0.06)}
+.m-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px dashed #e6d1b0;padding-bottom:8px;margin-bottom:8px}
+.m-name{font-weight:700;color:#4a2504;font-size:15px}
+.m-mob{font-size:12px;color:#7a6048}
+.badge{padding:3px 9px;border-radius:12px;font-size:12px;font-weight:600}
+.b-ok{background:#e6f6ec;color:#146c35}
+.b-wait{background:#fff2d6;color:#a35e00}
+.b-rej{background:#fde8e8;color:#a61b1b}
+.m-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:13px;color:#3d2b1f;margin-bottom:10px}
+.m-actions{display:flex;gap:6px;flex-wrap:wrap}
+.upi-box{background:#fff8eb;border:1px dashed #d97706;border-radius:12px;padding:14px;margin-top:10px;text-align:center}
+.upi-btn{display:inline-block;background:#5f259f;color:#fff;padding:11px 18px;border-radius:8px;text-decoration:none;font-weight:700;margin:8px 0}
 footer{text-align:center;color:#8b765c;font-size:12px;margin:20px}
 </style>
-
-<!-- Firebase App और Authentication -->
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 </head>
-
-
 <body>
-<header><div class="logo">🙏</div><h1>श्री सीताराम बचत समूह</h1><small>सदस्य • किस्त • भुगतान रिपोर्ट • टोकन ड्रॉ • लोन प्रबंधन</small></header>
+<header>
+  <div class="logo">🙏</div>
+  <h1>श्री सीताराम बचत समूह</h1>
+  <small>सदस्य • किस्त • भुगतान रिपोर्ट • टोकन ड्रॉ • लोन प्रबंधन</small>
+</header>
 <main>
 <section class="card" id="login">
-<h2>लॉगिन / सदस्य पंजीकरण</h2>
-<div class="row">
-<div><label>मोबाइल नंबर</label><input id="mobile" inputmode="numeric" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर"></div>
-<div><label>लॉगिन भूमिका</label><select id="role"><option value="member">सदस्य</option><option value="admin">एडमिन</option></select></div>
-</div>
-<div id="adminPassWrap"><label>एडमिन पासवर्ड (डेमो)</label><input id="adminPass" type="password" placeholder="डेमो पासवर्ड: 1234"></div>
-<button onclick="loginNow()">लॉगिन करें</button>
-<div id="recaptcha-container"></div>
-
-
-<button class="light" onclick="showReg()">नया सदस्य पंजीकरण</button>
-<div class="muted">डेमो में OTP की जगह मोबाइल नंबर से प्रवेश है। वास्तविक OTP सर्वर/Firebase जोड़ने के बाद सक्रिय होगा।</div>
-<div id="reg" class="hidden">
-<hr><h2>नया सदस्य पंजीकरण</h2>
-<div class="row"><div><label>पूरा नाम</label><input id="rname"></div><div><label>मोबाइल</label><input id="rmobile" maxlength="10" inputmode="numeric"></div></div>
-<div class="row"><div><label>मासिक किस्त</label><input id="rinstall" type="number" value="5000"></div><div><label>विजेता राशि</label><input id="rprize" type="number" value="60000"></div></div>
-<div class="row"><div><label>किस्त जमा तारीख (महीने की)</label><input id="rdue" type="number" min="1" max="28" value="5"></div><div><label>ड्रॉ तारीख (महीने की)</label><input id="rdraw" type="number" min="1" max="28" value="10"></div></div>
-<label><input id="termsok" type="checkbox" style="width:auto"> मैंने नियम एवं शर्तें पढ़कर स्वीकार की हैं।</label>
-<button onclick="register()">पंजीकरण भेजें</button>
-</div></section>
-<section id="app" class="hidden">
-<div class="card"><div class="row"><div><b id="welcome"></b><div class="muted" id="subtitle"></div></div><div style="text-align:right"><button class="light" onclick="logout()">लॉगआउट</button></div></div>
-<nav id="tabs"></nav></div>
-<div id="view"></div>
+  <h2>लॉगिन / सदस्य पंजीकरण</h2>
+  <div class="row">
+    <div><label>मोबाइल नंबर</label><input id="mobile" inputmode="numeric" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर"></div>
+    <div><label>लॉगिन भूमिका</label><select id="role"><option value="member">सदस्य</option><option value="admin">एडमिन</option></select></div>
+  </div>
+  <div id="adminPassWrap">
+    <label>पासवर्ड</label>
+    <input id="adminPass" type="password" placeholder="अपना पासवर्ड डालें">
+  </div>
+  <button onclick="loginNow()">लॉगिन करें</button>
+  <button class="light" onclick="showReg()">नया सदस्य पंजीकरण</button>
+  <div class="muted" style="margin-top:6px">सदस्य अपने मोबाइल नंबर और पासवर्ड से लॉगिन करें। (पुराने सदस्यों के लिए मोबाइल के आखिरी 4 अंक डिफ़ॉल्ट पासवर्ड हैं।)</div>
+  <div id="reg" class="hidden">
+    <hr>
+    <h2>नया सदस्य पंजीकरण</h2>
+    <div class="row">
+      <div><label>पूरा नाम</label><input id="rname"></div>
+      <div><label>मोबाइल</label><input id="rmobile" maxlength="10" inputmode="numeric"></div>
+    </div>
+    <div class="row">
+      <div><label>लॉगिन पासवर्ड बनाएं</label><input id="rpass" type="password" placeholder="अपना पासवर्ड रखें"></div>
+      <div><label>मासिक किस्त</label><input id="rinstall" type="number" value="5000"></div>
+    </div>
+    <div class="row">
+      <div><label>विजेता राशि</label><input id="rprize" type="number" value="60000"></div>
+      <div><label>किस्त जमा तारीख (महीने की)</label><input id="rdue" type="number" min="1" max="28" value="5"></div>
+      <div><label>ड्रॉ तारीख (महीने की)</label><input id="rdraw" type="number" min="1" max="28" value="10"></div>
+    </div>
+    <label><input id="termsok" type="checkbox" style="width:auto"> मैंने नियम एवं शर्तें पढ़कर स्वीकार की हैं।</label>
+    <button onclick="register()">पंजीकरण भेजें</button>
+  </div>
 </section>
-<footer>प्रोटोटाइप डेमो • वास्तविक भुगतान/OTP/सूचनाएँ अभी सक्रिय नहीं हैं</footer>
+
+<section id="app" class="hidden">
+  <div class="card">
+    <div class="row">
+      <div><b id="welcome"></b><div class="muted" id="subtitle"></div></div>
+      <div style="text-align:right"><button class="light" onclick="logout()">लॉगआउट</button></div>
+    </div>
+    <nav id="tabs"></nav>
+  </div>
+  <div id="view"></div>
+</section>
+<footer>श्री सीताराम बचत समूह • सुरक्षित प्रबंधन प्रणाली</footer>
 </main>
+
 <script>
-const KEY='hss_demo_v1';
-let db=JSON.parse(localStorage.getItem(KEY)||'null')||{settings:{max:50,terms:'समिति के नियम एवं शर्तें लागू होंगे।',adminPass:'1234',defaultDue:5,reminders:true},members:[],loans:[],draws:[],logs:[]};
-let user=null,tab='dashboard';
-function save(){try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch(e){alert('इस ब्राउज़र में जगह कम है या सेविंग बंद है। कृपया बैकअप लें।');return false}}
-function log(action,details={}){db.logs.unshift({at:new Date().toISOString(),actor:user?.role==='admin'?'एडमिन':(member()?.name||'सिस्टम'),action,details});save()}
-function safeText(value){return String(value??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]))}
-const firebaseConfig = {
-  apiKey: "AIzaSyC0t40PsxOyyzV0uUv1PdUwGdANEMj1wnY",
-  authDomain: "shri-sitaram-bachat.firebaseapp.com",
-  projectId: "shri-sitaram-bachat",
-  storageBucket: "shri-sitaram-bachat.firebasestorage.app",
-  messagingSenderId: "326305815168",
-  appId: "1:326305815168:web:0450c34e7ff45825aa2465",
-  measurementId: "G-SJM75H8YVD"
+const KEY = 'hss_demo_v1';
+const ADMIN_UPI_ID = '9166031751-3@ybl';
+const ADMIN_UPI_NAME = 'Shri Sitaram Bachat Samuh';
+
+let db = JSON.parse(localStorage.getItem(KEY) || 'null') || {
+  settings: {
+    max: 50,
+    terms: 'समिति के नियम एवं शर्तें लागू होंगे।',
+    adminPass: '1234',
+    defaultDue: 5,
+    reminders: true
+  },
+  members: [],
+  loans: [],
+  draws: [],
+  logs: []
 };
+let user = null, tab = 'dashboard';
 
-if (!firebase.apps.length) {
-  firebase.initializeApp(firebaseConfig);
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(db)); return true; }
+  catch (e) { alert('इस ब्राउज़र में जगह कम है या सेविंग बंद है। कृपया बैकअप लें।'); return false; }
 }
-const auth = firebase.auth();
-auth.languageCode = 'hi';
-
-let confirmationResultGlobal = null;
-
-function sendRealOTP(mobileNumber) {
-  const cleanPhone = String(mobileNumber || '').replace(/\D/g, '').slice(-10);
-  if (cleanPhone.length !== 10) {
-    alert("कृपया सही 10 अंकों का मोबाइल नंबर डालें।");
-    return;
-  }
-  const fullPhone = "+91" + cleanPhone;
-  if (!window.recaptchaVerifier) {
-    window.recaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', {
-      size: 'invisible'
-    });
-  }
-  auth.signInWithPhoneNumber(fullPhone, window.recaptchaVerifier)
-    .then((confirmationResult) => {
-      confirmationResultGlobal = confirmationResult;
-      alert("OTP आपके नंबर " + fullPhone + " पर भेज दिया गया है।");
-    })
-    .catch((error) => {
-      console.error("OTP Error:", error);
-      alert("OTP भेजने में दिक्कत आई: " + error.message);
-    });
+function log(action, details = {}) {
+  db.logs.unshift({
+    at: new Date().toISOString(),
+    actor: user?.role === 'admin' ? 'एडमिन' : (member()?.name || 'सिस्टम'),
+    action,
+    details
+  });
+  save();
 }
-
-function verifyRealOTP(otpCode) {
-  if (!confirmationResultGlobal) {
-    alert("कृपया पहले OTP भेजें।");
-    return;
-  }
-  confirmationResultGlobal.confirm(otpCode)
-    .then(() => {
-      alert("OTP सत्यापन सफल!");
-      openApp();
-    })
-    .catch(() => {
-      alert("गलत OTP या समय समाप्त हो गया। कृपया दोबारा जांचें।");
-    });
+function safeText(value) {
+  return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
-
-function money(n){return '₹'+Number(n||0).toLocaleString('en-IN')}
-function showReg(){document.getElementById('reg').classList.toggle('hidden')}
-let pendingMemberUser = null;
+function money(n) { return '₹' + Number(n || 0).toLocaleString('en-IN'); }
+function showReg() { document.getElementById('reg').classList.toggle('hidden'); }
+function month() { let d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
+function member() { return db.members.find(x => x.id === user.id); }
 
 function loginNow() {
   const role = document.getElementById('role').value;
   const m = document.getElementById('mobile').value.trim();
+  const pass = document.getElementById('adminPass').value.trim();
 
   if (role === 'admin') {
-    if (document.getElementById('adminPass').value !== db.settings.adminPass) {
-      alert('पासवर्ड गलत है।');
+    if (pass !== db.settings.adminPass) {
+      alert('एडमिन पासवर्ड गलत है।');
       return;
     }
     user = { role: 'admin' };
@@ -139,9 +164,8 @@ function loginNow() {
     return;
   }
 
-  // सदस्य लॉगिन के लिए जांच
   if (!/^\d{10}$/.test(m)) {
-    alert('सदस्य लॉगिन के लिए 10 अंकों का वही मोबाइल नंबर डालें जिससे रजिस्ट्रेशन किया था।');
+    alert('सदस्य लॉगिन के लिए 10 अंकों का मोबाइल नंबर डालें।');
     return;
   }
   const x = db.members.find(a => a.mobile === m);
@@ -153,72 +177,419 @@ function loginNow() {
     alert('आपका पंजीकरण अभी एडमिन की मंजूरी की प्रतीक्षा में है।');
     return;
   }
-
-  // असली OTP भेजें
-  pendingMemberUser = { role: 'member', id: x.id };
-  const fullPhone = "+91" + m;
-
-  if (!window.recaptchaVerifier) {
-    window.recaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', {
-      size: 'invisible'
-    });
+  const memberPass = x.password || m.slice(-4);
+  if (pass !== memberPass) {
+    alert('पासवर्ड गलत है। (पुराने सदस्यों के लिए मोबाइल के आखिरी 4 अंक पासवर्ड हैं।)');
+    return;
   }
-
-  auth.signInWithPhoneNumber(fullPhone, window.recaptchaVerifier)
-    .then((confirmationResult) => {
-      confirmationResultGlobal = confirmationResult;
-      const otpCode = prompt("आपके नंबर " + fullPhone + " पर आया 6 अंकों का OTP डालें:");
-      if (!otpCode) {
-        alert("लॉगिन रद्द कर दिया गया।");
-        return;
-      }
-      return confirmationResult.confirm(otpCode.trim());
-    })
-    .then((result) => {
-      if (result && pendingMemberUser) {
-        user = pendingMemberUser;
-        pendingMemberUser = null;
-        alert("OTP सत्यापन सफल! लॉगिन हो गया।");
-        openApp();
-      }
-    })
-    .catch((error) => {
-      console.error("OTP Error:", error);
-      alert("OTP भेजने या जांचने में दिक्कत आई: " + error.message);
-    });
+  user = { role: 'member', id: x.id };
+  openApp();
 }
 
-function register(){let name=rname.value.trim(),mobile=rmobile.value.trim();if(!name||!/^\d{10}$/.test(mobile)||!termsok.checked)return alert('नाम, सही मोबाइल नंबर और नियमों की स्वीकृति जरूरी है।');if(db.members.length>=db.settings.max)return alert('सदस्य सीमा पूरी हो गई है।');if(db.members.some(x=>x.mobile===mobile))return alert('यह मोबाइल पहले से दर्ज है।');let x={id:Date.now(),name,mobile,install:+rinstall.value||5000,prize:+rprize.value||60000,due:+rdue.value||5,drawDate:+rdraw.value||10,status:'लंबित',paid:{},paidOverride:{},created:new Date().toISOString()};db.members.push(x);log('नया पंजीकरण: '+name);alert('पंजीकरण एडमिन की मंजूरी के लिए भेज दिया गया।');document.getElementById('reg').classList.add('hidden');save();}
-function logout(){user=null;document.getElementById('app').classList.add('hidden');document.getElementById('login').classList.remove('hidden');document.getElementById('adminPass').value='';document.getElementById('mobile').value=''}
-function openApp(){login.classList.add('hidden');app.classList.remove('hidden');welcome.textContent=user.role==='admin'?'एडमिन पैनल':'नमस्ते, '+member().name;subtitle.textContent=user.role==='admin'?'समिति प्रबंधन एवं सेटिंग':'आपका सदस्य डैशबोर्ड';let names=user.role==='admin'?['dashboard','members','plans','draw','loans','settings','logs']:['dashboard','payment','report','draw','loans'];let labels={dashboard:'डैशबोर्ड',members:'सदस्य',plans:'किस्त/राशि',draw:'टोकन ड्रॉ',loans:'लोन',settings:'सेटिंग',logs:'ऑडिट लॉग',payment:'किस्त जमा',report:'मेरी भुगतान रिपोर्ट'};tabs.innerHTML=names.map(n=>`<button class="${n===tab?'green':'light'}" onclick="go('${n}')">${labels[n]}</button>`).join('');go('dashboard')}
-function member(){return db.members.find(x=>x.id===user.id)}
-function go(t){tab=t;let names=user.role==='admin'?['dashboard','members','plans','draw','loans','settings','logs']:['dashboard','payment','report','draw','loans'];let labels={dashboard:'डैशबोर्ड',members:'सदस्य',plans:'किस्त/राशि',draw:'टोकन ड्रॉ',loans:'लोन',settings:'सेटिंग',logs:'ऑडिट लॉग',payment:'किस्त जमा',report:'मेरी भुगतान रिपोर्ट'};tabs.innerHTML=names.map(n=>`<button class="${n===t?'green':'light'}" onclick="go('${n}')">${labels[n]}</button>`).join('');let v=document.getElementById('view');v.innerHTML='';if(t==='dashboard')dashboard(v);if(t==='members')members(v);if(t==='plans')plans(v);if(t==='draw')draw(v);if(t==='loans')loans(v);if(t==='settings')settings(v);if(t==='logs')logs(v);if(t==='payment')payment(v);if(t==='report')paymentReport(v)}
-function month(){let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
-function dashboard(v){if(user.role==='admin'){let active=db.members.filter(x=>x.status==='स्वीकृत');v.innerHTML=`<div class="grid"><div class="stat"><b>${db.members.length}/${db.settings.max}</b>कुल पंजीकरण</div><div class="stat"><b>${active.length}</b>स्वीकृत सदस्य</div><div class="stat"><b>${active.filter(x=>x.paid[month()]).length}</b>इस माह भुगतान</div><div class="stat"><b>${db.loans.length}</b>लोन रिकॉर्ड</div></div><div class="card"><h2>एडमिन के लिए सूचना</h2><div class="notice">यह डेमो डेटा इसी ब्राउज़र में सेव होता है। वास्तविक ऐप में Firebase और सर्वर सुरक्षा जरूरी होगी।</div><p>लंबित पंजीकरण: <b>${db.members.filter(x=>x.status==='लंबित').length}</b></p><p>इस माह प्राप्त भुगतान (डेमो): <b>${money(active.filter(x=>x.paid[month()]).reduce((s,x)=>s+x.install,0))}</b></p></div>`}else{let x=member();v.innerHTML=`<div class="grid"><div class="stat"><b>${money(x.install)}</b>मासिक किस्त</div><div class="stat"><b>${money(x.prize)}</b>विजेता राशि</div><div class="stat"><b>${x.due} तारीख</b>किस्त की तारीख</div><div class="stat"><b>${x.drawDate} तारीख</b>ड्रॉ तारीख</div></div><div class="card"><h2>आपका खाता</h2><p>इस माह भुगतान: ${x.paid[month()]?'<span class="ok">जमा</span>':'<span class="bad">बाकी</span>'}</p><p>मोबाइल: ${x.mobile}</p><p>स्थिति: <span class="pill">${x.status}</span></p><button onclick="go('payment')">किस्त जमा करें</button><button class="light" onclick="go('report')">मेरी भुगतान रिपोर्ट देखें</button></div>`}}
-function members(v){v.innerHTML=`<div class="card"><h2>सदस्य सूची</h2><div class="row"><div><label>किस्त के अनुसार फ़िल्टर</label><select id="filter" onchange="renderMemberTable()"><option value="">सभी</option>${[...new Set(db.members.map(x=>x.install))].sort((a,b)=>a-b).map(n=>`<option>${n}</option>`).join('')}</select></div><div><label>स्थिति</label><select id="statusFilter" onchange="renderMemberTable()"><option value="">सभी</option><option>लंबित</option><option>स्वीकृत</option><option>रिजेक्ट</option></select></div></div><div id="memberTable"></div></div>`;renderMemberTable()}
-function renderMemberTable(){const f=document.getElementById('filter').value,s=document.getElementById('statusFilter').value,arr=db.members.filter(x=>(!f||x.install==f)&&(!s||x.status===s));document.getElementById('memberTable').innerHTML=`<table><tr><th>नाम/मोबाइल</th><th>किस्त</th><th>विजेता राशि</th><th>तारीखें</th><th>स्थिति/कार्य</th></tr>${arr.map(x=>`<tr><td>${x.name}<br>${x.mobile}</td><td>${money(x.install)}</td><td>${money(x.prize)}</td><td>किस्त ${x.due}<br>ड्रॉ ${x.drawDate}</td><td>${x.status}<br>${x.status==='लंबित'?`<button class="green" onclick="approve(${x.id})">मंजूर</button><button class="red" onclick="reject(${x.id})">रिजेक्ट</button>`:''}<button class="light" onclick="editMember(${x.id})">बदलें</button></td></tr>`).join('')}</table>`}
-function approve(id){let x=db.members.find(a=>a.id===id);if(!x)return;x.status='स्वीकृत';log('सदस्य मंजूर',{name:x.name,mobile:x.mobile});save();go('members')}
-function reject(id){let x=db.members.find(a=>a.id===id);if(!x)return;x.status='रिजेक्ट';log('पंजीकरण रिजेक्ट',{name:x.name,mobile:x.mobile});save();go('members')}
-function editMember(id){const x=db.members.find(a=>a.id===id);if(!x)return;const old={install:x.install,prize:x.prize,due:x.due,drawDate:x.drawDate};const a=prompt('नई मासिक किस्त',x.install);if(a===null)return;const p=prompt('नई विजेता राशि',x.prize);if(p===null)return;const d=prompt('किस्त जमा तारीख (1-28)',x.due);if(d===null)return;const dr=prompt('टोकन ड्रॉ तारीख (1-28)',x.drawDate);if(dr===null)return;const reason=prompt('बदलाव का कारण (जरूरी)');if(!reason?.trim())return alert('बदलाव का कारण लिखना जरूरी है।');if(+a<=0||+p<0||!Number.isInteger(+d)||+d<1||+d>28||!Number.isInteger(+dr)||+dr<1||+dr>28)return alert('दी गई राशि या तारीख सही नहीं है।');x.install=+a;x.prize=+p;x.due=+d;x.drawDate=+dr;log('सदस्य विवरण बदला',{name:x.name,old,new:{install:x.install,prize:x.prize,due:x.due,drawDate:x.drawDate},reason:reason.trim()});save();go('members')}
-function plans(v){let groups={};db.members.filter(x=>x.status==='स्वीकृत').forEach(x=>(groups[x.install]??=[]).push(x));v.innerHTML=`<div class="card"><h2>किस्त के अनुसार अलग-अलग सूची</h2>${Object.keys(groups).length?Object.entries(groups).sort((a,b)=>a[0]-b[0]).map(([n,a])=>`<h3>${money(n)} मासिक किस्त — ${a.length} सदस्य</h3><p>${a.map(x=>x.name+' ('+money(x.prize)+', किस्त '+x.due+', ड्रॉ '+x.drawDate+')').join(' • ')}</p>`).join(''):'अभी स्वीकृत सदस्य नहीं हैं।'}</div>`}
-function payment(v){let x=member();v.innerHTML=`<div class="card"><h2>मासिक किस्त जमा करें</h2><p>देय किस्त: <b>${money(x.install)}</b> | तारीख: हर महीने ${x.due}</p><p>इस माह स्थिति: ${x.paid[month()]?'जमा':'बाकी'}</p><div class="notice">डेमो भुगतान: नीचे बटन दबाने से केवल परीक्षण रिकॉर्ड बनेगा। कोई वास्तविक पैसा नहीं कटेगा।</div><label>भुगतान तरीका</label><select id="paymode"><option>UPI</option><option>PhonePe</option><option>Google Pay</option><option>QR कोड</option></select><button class="green" onclick="fakePay()">डेमो भुगतान सफल दिखाएँ</button>${x.paid[month()]?`<p class="ok">रसीद: HSS-${x.id}-${month()}</p>`:''}</div>`}
+function register() {
+  let name = rname.value.trim(),
+      mobile = rmobile.value.trim(),
+      password = (document.getElementById('rpass').value || '').trim();
+  if (!name || !/^\d{10}$/.test(mobile) || !termsok.checked)
+    return alert('नाम, सही मोबाइल नंबर और नियमों की स्वीकृति जरूरी है।');
+  if (db.members.length >= db.settings.max)
+    return alert('सदस्य सीमा पूरी हो गई है।');
+  if (db.members.some(x => x.mobile === mobile))
+    return alert('यह मोबाइल पहले से दर्ज है।');
+  if (!password) password = mobile.slice(-4);
 
-function paymentReport(v){const x=member(),paidMonths=Object.keys(x.paid||{}).sort(),totalPaid=paidMonths.reduce((sum,k)=>sum+(x.paid[k]?.amount||0),0),totalExpected=x.install*12,remaining=Math.max(0,totalExpected-totalPaid),win=db.draws.find(d=>d.id===x.id),maturity=win?x.prize:x.prize+5000;const now=new Date(),months=Array.from({length:12},(_,i)=>{const d=new Date(now.getFullYear(),now.getMonth()-11+i,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')});const status=win?'टोकन विजेता':'ड्रॉ/अवधि पूरी होने की प्रतीक्षा';v.innerHTML=`<div class="card"><h2>मेरी भुगतान एवं वापसी रिपोर्ट</h2><div class="notice">यह डेमो रिपोर्ट है। वास्तविक भुगतान की पुष्टि बैंक/UPI से नहीं होती और यह भुगतान की गारंटी नहीं है।</div><div class="grid"><div class="stat"><b>${money(totalPaid)}</b>अब तक दर्ज जमा</div><div class="stat"><b>${money(remaining)}</b>12 किस्तों में अनुमानित शेष</div><div class="stat"><b>${money(totalExpected)}</b>12 माह का कुल योगदान</div><div class="stat"><b>${money(maturity)}</b>योजना अनुसार प्रस्तावित वापसी</div></div><h3>आपको पैसा कैसे वापस मिलेगा?</h3><p>मासिक किस्त <b>${money(x.install)}</b> है। 12 महीनों में कुल योगदान <b>${money(totalExpected)}</b> होगा।</p><p><b>टोकन निकलने पर:</b> प्रस्तावित विजेता राशि ${money(x.prize)} है। विजेता को भी बाकी निर्धारित किस्तें जमा करनी होंगी।</p><p><b>टोकन नहीं निकलने पर:</b> प्रस्तावित 13वें महीने की वापसी ${money(x.prize+5000)} है, जिसमें अतिरिक्त ₹5,000 शामिल हैं।</p><p><b>स्थिति:</b> <span class="pill">${status}</span></p><h3>पिछले 12 महीनों का किस्त रिकॉर्ड</h3><table><tr><th>माह</th><th>जमा राशि</th><th>तरीका</th><th>रसीद/स्थिति</th></tr>${months.map(k=>{const r=x.paid[k];return `<tr><td>${k}</td><td>${r?money(r.amount):'—'}</td><td>${r?.mode||'—'}</td><td>${r?('डेमो • '+safeText(r.receipt)):'रिकॉर्ड में जमा नहीं'}</td></tr>`}).join('')}</table><p class="muted">अतिरिक्त ₹5,000 देने के लिए पर्याप्त सुरक्षित फंड और आवश्यक कानूनी अनुमति पहले सुनिश्चित करनी होगी।</p></div>`}
-function fakePay(){const x=member();if(x.paid[month()])return alert('इस माह की किस्त पहले ही दर्ज है।');const mode=document.getElementById('paymode').value;x.paid[month()]={amount:x.install,mode,at:new Date().toISOString(),receipt:'SSBS-'+x.id+'-'+month()};log('डेमो किस्त दर्ज',{member:x.name,amount:x.install,mode,month:month(),receipt:x.paid[month()].receipt});save();alert('डेमो रसीद तैयार: '+x.paid[month()].receipt+'। कोई वास्तविक पैसा नहीं कटा।');go('payment')}
-function draw(v){let admin=user.role==='admin';let pool=admin?db.members.filter(x=>x.status==='स्वीकृत'): [member()];let groups={};pool.forEach(x=>{let k=x.install+'|'+x.drawDate;(groups[k]??=[]).push(x)});v.innerHTML=`<div class="card"><h2>टोकन ड्रॉ</h2><div class="notice">केवल संबंधित माह की किस्त जमा करने वाले सदस्य पात्र होंगे। डेमो ड्रॉ एक बार रिकॉर्ड होने के बाद लॉक रहेगा।</div>${Object.entries(groups).map(([k,a])=>{let [inst,date]=k.split('|'),eligible=a.filter(x=>x.paid[month()]),key=month()+'-'+inst+'-'+date,done=db.draws.find(x=>x.key===key);if(!admin&&!eligible.some(x=>x.id===member().id))return `<p>${money(inst)} समूह: आपकी किस्त जमा होने पर पात्रता मिलेगी।</p>`;return `<div class="card"><b>${money(inst)} समूह • ڈرا تاریخ ${date}</b><p>कुल सदस्य ${a.length} | पात्र ${eligible.length}</p>${done?`<p class="ok">ड्रॉ पूरा और लॉक। विजेता: ${done.name} — ${money(done.prize)}</p>`:admin?`<button class="green" onclick="runDraw('${key}',${inst},${date})" ${eligible.length?'':'disabled'}>ड्रॉ चलाएँ</button>`:'ड्रॉ अभी नहीं हुआ।'}</div>`}).join('')||'कोई स्वीकृत सदस्य नहीं।'}</div>`}
-function runDraw(key,inst,date){if(db.draws.some(x=>x.key===key))return alert('यह ड्रॉ पहले हो चुका है।');let eligible=db.members.filter(x=>x.status==='स्वीकृत'&&x.install==inst&&x.drawDate==date&&x.paid[month()]);if(!eligible.length)return alert('कोई पात्र सदस्य नहीं।');if(!confirm(eligible.length+' पात्र सदस्यों में से ड्रॉ चलाएँ? यह लॉक हो जाएगा।'))return;let w=eligible[Math.floor(Math.random()*eligible.length)];db.draws.push({key,name:w.name,id:w.id,prize:w.prize,at:new Date().toISOString()});log('ड्रॉ: '+money(inst)+' समूह विजेता '+w.name);save();alert('विजेता: '+w.name+' | राशि '+money(w.prize));go('draw')}
-function loans(v){let isAdmin=user.role==='admin',list=isAdmin?db.loans:db.loans.filter(x=>x.memberId===user.id);v.innerHTML=`<div class="card"><h2>लोन सेक्शन</h2><p>डिफॉल्ट शर्त: अधिकतम ₹60,000 • ब्याज 2% प्रतिमाह (₹100 पर ₹2)</p>${!isAdmin?`<label>लोन राशि (अधिकतम ₹60,000)</label><input id="loanAmount" type="number" max="60000" value="20000"><label>लोन का उद्देश्य</label><input id="loanPurpose"><button onclick="applyLoan()">लोन आवेदन भेजें</button>`:''}<h3>लोन रिकॉर्ड</h3>${list.length?`<table><tr><th>सदस्य</th><th>राशि</th><th>ब्याज/माह</th><th>स्थिति</th><th>कार्य</th></tr>${list.map(x=>`<tr><td>${x.name}</td><td>${money(x.amount)}</td><td>${money(x.amount*.02)}</td><td>${x.status}</td><td>${isAdmin&&x.status==='लंबित'?`<button class="green" onclick="loanApprove(${x.id})">मंजूर</button><button class="red" onclick="loanReject(${x.id})">रिजेक्ट</button>`:''}</td></tr>`).join('')}</table>`:'कोई आवेदन नहीं।'}</div>`}
-function applyLoan(){const a=Number(document.getElementById('loanAmount').value),purpose=document.getElementById('loanPurpose').value.trim();if(a<1||a>60000)return alert('राशि ₹1 से ₹60,000 के बीच रखें।');const x={id:Date.now(),memberId:user.id,name:member().name,amount:a,purpose,status:'लंबित',created:new Date().toISOString()};db.loans.push(x);log('लोन आवेदन',{member:x.name,amount:a,purpose});save();alert('आवेदन भेज दिया गया।');go('loans')}
-function loanApprove(id){let x=db.loans.find(a=>a.id===id);if(!x)return;x.status='मंजूर';x.approvedAt=new Date().toISOString();log('लोन मंजूर',{member:x.name,amount:x.amount});save();go('loans')}
-function loanReject(id){let x=db.loans.find(a=>a.id===id);if(!x)return;x.status='रिजेक्ट';log('लोन रिजेक्ट',{member:x.name,amount:x.amount});save();go('loans')}
-function settings(v){v.innerHTML=`<div class="card"><h2>समिति सेटिंग</h2><div class="row"><div><label>अधिकतम सदस्य संख्या</label><input id="smax" type="number" value="${db.settings.max}"></div><div><label>डिफॉल्ट किस्त तारीख</label><input id="sdue" type="number" value="${db.settings.defaultDue}"></div></div><label>नियम एवं शर्तें</label><textarea id="sterms" rows="4">${db.settings.terms}</textarea><label>नया एडमिन पासवर्ड</label><input id="spass" type="password" placeholder="खाली छोड़ें तो पुराना रहेगा"><button class="green" onclick="saveSettings()">सेटिंग सेव करें</button><hr><h2>बैकअप</h2><button class="light" onclick="backup()">JSON बैकअप डाउनलोड</button><button class="light" onclick="exportCSV()">सदस्य CSV डाउनलोड</button><div class="notice">सदस्य-विशेष किस्त, विजेता राशि, किस्त तारीख और ड्रॉ तारीख सदस्य सूची के “बदलें” विकल्प से सेट करें।</div></div>`}
-function saveSettings(){const max=Number(document.getElementById('smax').value),due=Number(document.getElementById('sdue').value),terms=document.getElementById('sterms').value,pass=document.getElementById('spass').value;if(!Number.isInteger(max)||max<db.members.length||max<1||!Number.isInteger(due)||due<1||due>28)return alert('सदस्य सीमा या तारीख सही भरें।');const old={max:db.settings.max,defaultDue:db.settings.defaultDue,terms:db.settings.terms};db.settings.max=max;db.settings.defaultDue=due;db.settings.terms=terms;if(pass)db.settings.adminPass=pass;log('समिति सेटिंग बदली',{old,new:{max,defaultDue:due,terms},passwordChanged:!!pass});save();alert('सेटिंग सेव हो गई।');go('settings')}
-function logs(v){v.innerHTML=`<div class="card"><h2>ऑडिट लॉग</h2><div class="notice">इस HTML डेमो में लॉग इसी ब्राउज़र में सेव होते हैं। इन्हें एडमिन स्क्रीन से मिटाने का बटन नहीं है, लेकिन यह सर्वर-साइड छेड़छाड़-रोधी रिकॉर्ड नहीं है। नियमित JSON बैकअप लें।</div>${db.logs.length?'<table><tr><th>समय</th><th>किसने</th><th>कार्य</th><th>विवरण</th></tr>'+db.logs.map(x=>`<tr><td>${safeText(x.at?new Date(x.at).toLocaleString('hi-IN'):x)}</td><td>${safeText(x.actor||'पुराना रिकॉर्ड')}</td><td>${safeText(x.action||'')}</td><td>${safeText(JSON.stringify(x.details||{}))}</td></tr>`).join('')+'</table>':'अभी कोई बदलाव दर्ज नहीं है।'}</div>`}
-function backup(){let b=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='shree-sitaram-backup.json';a.click();URL.revokeObjectURL(a.href)}
-function exportCSV(){let rows=[['नाम','मोबाइल','किस्त','विजेता राशि','किस्त तारीख','ड्रॉ तारीख','स्थिति'],...db.members.map(x=>[x.name,x.mobile,x.install,x.prize,x.due,x.drawDate,x.status])];let csv='\ufeff'+rows.map(r=>r.map(z=>'"'+String(z).replaceAll('"','""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='shree-sitaram-members.csv';a.click()}
-document.getElementById('role').addEventListener('change',()=>document.getElementById('adminPassWrap').classList.toggle('hidden',document.getElementById('role').value!=='admin'));
-// पुराने डेमो डेटा को नए ऑडिट लॉग प्रारूप के साथ पढ़ने योग्य रखें।
-db.logs=(db.logs||[]).map(x=>typeof x==='string'?{at:new Date().toISOString(),actor:'पुराना रिकॉर्ड',action:x,details:{}}:x);
-db.members=(db.members||[]).map(x=>({...x,paid:x.paid||{},status:x.status||'लंबित'}));
-db.loans=db.loans||[];db.draws=db.draws||[];save();
-</script></body></html>
+  let x = {
+    id: Date.now(),
+    name,
+    mobile,
+    password,
+    install: +rinstall.value || 5000,
+    prize: +rprize.value || 60000,
+    due: +rdue.value || 5,
+    drawDate: +rdraw.value || 10,
+    status: 'लंबित',
+    paid: {},
+    pendingPayments: {},
+    created: new Date().toISOString()
+  };
+  db.members.push(x);
+  log('नया पंजीकरण: ' + name);
+  alert('पंजीकरण एडमिन की मंजूरी के लिए भेज दिया गया। आपका पासवर्ड: ' + password);
+  document.getElementById('reg').classList.add('hidden');
+  save();
+}
+
+function logout() {
+  user = null;
+  document.getElementById('app').classList.add('hidden');
+  document.getElementById('login').classList.remove('hidden');
+  document.getElementById('adminPass').value = '';
+  document.getElementById('mobile').value = '';
+}
+
+function openApp() {
+  login.classList.add('hidden');
+  app.classList.remove('hidden');
+  welcome.textContent = user.role === 'admin' ? 'एडमिन पैनल' : 'नमस्ते, ' + member().name;
+  subtitle.textContent = user.role === 'admin' ? 'समिति प्रबंधन एवं सेटिंग' : 'आपका सदस्य डैशबोर्ड';
+  go('dashboard');
+}
+
+function go(t) {
+  tab = t;
+  let names = user.role === 'admin'
+    ? ['dashboard', 'members', 'plans', 'draw', 'loans', 'settings', 'logs']
+    : ['dashboard', 'payment', 'report', 'draw', 'loans'];
+  let labels = {
+    dashboard: 'डैशबोर्ड',
+    members: 'सदस्य',
+    plans: 'किस्त/राशि',
+    draw: 'टोकन ड्रॉ',
+    loans: 'लोन',
+    settings: 'सेटिंग',
+    logs: 'ऑडिट लॉग',
+    payment: 'किस्त जमा',
+    report: 'मेरी भुगतान रिपोर्ट'
+  };
+  tabs.innerHTML = names.map(n => `<button class="${n === t ? 'green' : 'light'}" onclick="go('${n}')">${labels[n]}</button>`).join('');
+  let v = document.getElementById('view');
+  v.innerHTML = '';
+  if (t === 'dashboard') dashboard(v);
+  if (t === 'members') members(v);
+  if (t === 'plans') plans(v);
+  if (t === 'draw') draw(v);
+  if (t === 'loans') loans(v);
+  if (t === 'settings') settings(v);
+  if (t === 'logs') logs(v);
+  if (t === 'payment') payment(v);
+  if (t === 'report') paymentReport(v);
+}
+
+function dashboard(v) {
+  if (user.role === 'admin') {
+    let active = db.members.filter(x => x.status === 'स्वीकृत');
+    let m = month();
+    let pendingUpi = active.filter(x => x.pendingPayments && x.pendingPayments[m] && !x.paid[m]);
+    v.innerHTML = `
+      <div class="grid">
+        <div class="stat"><b>${db.members.length}/${db.settings.max}</b>कुल पंजीकरण</div>
+        <div class="stat"><b>${active.length}</b>स्वीकृत सदस्य</div>
+        <div class="stat"><b>${active.filter(x => x.paid[m]).length}</b>इस माह भुगतान</div>
+        <div class="stat"><b>${pendingUpi.length}</b>लंबित UTR जाँच</div>
+      </div>
+      ${pendingUpi.length ? `
+        <div class="card">
+          <h2>लंबित UPI भुगतान (जाँच कर मंजूर करें)</h2>
+          ${pendingUpi.map(x => `
+            <div class="m-card">
+              <div class="m-head">
+                <div><div class="m-name">${safeText(x.name)}</div><div class="m-mob">📞 ${safeText(x.mobile)}</div></div>
+                <span class="badge b-wait">${money(x.pendingPayments[m].amount)}</span>
+              </div>
+              <div style="font-size:13px;margin-bottom:8px">
+                <b>UTR नंबर:</b> ${safeText(x.pendingPayments[m].utr)} | <b>तारीख:</b> ${safeText(x.pendingPayments[m].date)}
+              </div>
+              <button class="green" onclick="approveUpiPayment(${x.id})">मंजूर करें (जमा + WhatsApp रसीद)</button>
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
+      <div class="card">
+        <h2>एडमिन के लिए सूचना</h2>
+        <div class="notice">बैंक/PhonePe में UTR नंबर मिलाकर <b>मंजूर करें</b> दबाएँ।</div>
+        <p>लंबित पंजीकरण: <b>${db.members.filter(x => x.status === 'लंबित').length}</b></p>
+        <p>इस माह प्राप्त भुगतान: <b>${money(active.filter(x => x.paid[m]).reduce((s, x) => s + x.install, 0))}</b></p>
+      </div>`;
+  } else {
+    let x = member();
+    v.innerHTML = `
+      <div class="grid">
+        <div class="stat"><b>${money(x.install)}</b>मासिक किस्त</div>
+        <div class="stat"><b>${money(x.prize)}</b>विजेता राशि</div>
+        <div class="stat"><b>${x.due} तारीख</b>किस्त की तारीख</div>
+        <div class="stat"><b>${x.drawDate} तारीख</b>ड्रॉ तारीख</div>
+      </div>
+      <div class="card">
+        <h2>आपका खाता</h2>
+        <p>इस माह भुगतान: ${x.paid[month()] ? '<span class="ok">जमा</span>' : (x.pendingPayments && x.pendingPayments[month()] ? '<span class="badge b-wait">जाँच में (UTR भेजा गया)</span>' : '<span class="bad">बाकी</span>')}</p>
+        <p>मोबाइल: ${safeText(x.mobile)}</p>
+        <p>स्थिति: <span class="pill">${safeText(x.status)}</span></p>
+        <button onclick="go('payment')">किस्त जमा करें</button>
+        <button class="light" onclick="go('report')">मेरी भुगतान रिपोर्ट देखें</button>
+      </div>`;
+  }
+}
+
+async function approveUpiPayment(id) {
+  const x = db.members.find(a => a.id === id);
+  const m = month();
+  if (!x || !x.pendingPayments || !x.pendingPayments[m]) return;
+  const p = x.pendingPayments[m];
+  const amount = p.amount || x.install;
+  const receipt = 'SSBS-' + x.id + '-' + m;
+
+  x.paid[m] = {
+    amount: amount,
+    mode: 'UPI (' + p.utr + ')',
+    at: new Date().toISOString(),
+    receipt: receipt
+  };
+  delete x.pendingPayments[m];
+  log('UPI किस्त मंजूर', { member: x.name, amount, utr: p.utr, receipt });
+  save();
+
+  try {
+    const res = await fetch('/.netlify/functions/send-whatsapp', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        phone: x.mobile,
+        templateName: 'kisht_receipt',
+        parameters: [x.name, m, String(amount), receipt]
+      })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && data.success) {
+      alert('किस्त जमा हो गई! रसीद (' + receipt + ') WhatsApp पर भेज दी गई है।');
+    } else {
+      alert('किस्त जमा हो गई (रसीद: ' + receipt + '), लेकिन WhatsApp मैसेज नहीं गया: ' + (data.error || 'त्रुटि'));
+    }
+  } catch (err) {
+    alert('किस्त जमा हो गई (रसीद: ' + receipt + '), लेकिन सर्वर से संपर्क नहीं हो सका।');
+  }
+  go('dashboard');
+}
+
+function members(v) {
+  v.innerHTML = `
+    <div class="card">
+      <h2>सदस्य सूची</h2>
+      <div class="row" style="margin-bottom:12px">
+        <div>
+          <label>किस्त के अनुसार फ़िल्टर</label>
+          <select id="filter" onchange="renderMemberTable()">
+            <option value="">सभी</option>
+            ${[...new Set(db.members.map(x => x.install))].sort((a, b) => a - b).map(n => `<option value="${n}">${money(n)}</option>`).join('')}
+          </select>
+        </div>
+        <div>
+          <label>स्थिति</label>
+          <select id="statusFilter" onchange="renderMemberTable()">
+            <option value="">सभी</option>
+            <option>लंबित</option>
+            <option>स्वीकृत</option>
+            <option>रिजेक्ट</option>
+          </select>
+        </div>
+      </div>
+      <div id="memberTable"></div>
+    </div>`;
+  renderMemberTable();
+}
+
+function renderMemberTable() {
+  const f = document.getElementById('filter').value,
+        s = document.getElementById('statusFilter').value,
+        arr = db.members.filter(x => (!f || x.install == f) && (!s || x.status === s)),
+        box = document.getElementById('memberTable');
+  if (!arr.length) {
+    box.innerHTML = '<div class="muted" style="text-align:center;padding:16px">इस फ़िल्टर में कोई सदस्य नहीं मिला।</div>';
+    return;
+  }
+  box.innerHTML = arr.map(x => {
+    const cls = x.status === 'स्वीकृत' ? 'b-ok' : (x.status === 'रिजेक्ट' ? 'b-rej' : 'b-wait');
+    return `
+      <div class="m-card">
+        <div class="m-head">
+          <div>
+            <div class="m-name">${safeText(x.name)}</div>
+            <div class="m-mob">📞 ${safeText(x.mobile)}</div>
+          </div>
+          <span class="badge ${cls}">${safeText(x.status)}</span>
+        </div>
+        <div class="m-grid">
+          <div><b>किस्त:</b> ${money(x.install)}</div>
+          <div><b>विजेता राशि:</b> ${money(x.prize)}</div>
+          <div><b>किस्त तारीख:</b> हर माह ${x.due}</div>
+          <div><b>ड्रॉ तारीख:</b> हर माह ${x.drawDate}</div>
+        </div>
+        <div class="m-actions">
+          ${x.status === 'लंबित' ? `<button class="green" onclick="approve(${x.id})">मंजूर</button><button class="red" onclick="reject(${x.id})">रिजेक्ट</button>` : ''}
+          <button class="light" onclick="editMember(${x.id})">बदलें</button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function approve(id) { let x = db.members.find(a => a.id === id); if (!x) return; x.status = 'स्वीकृत'; log('सदस्य मंजूर', { name: x.name, mobile: x.mobile }); save(); go('members'); }
+function reject(id) { let x = db.members.find(a => a.id === id); if (!x) return; x.status = 'रिजेक्ट'; log('पंजीकरण रिजेक्ट', { name: x.name, mobile: x.mobile }); save(); go('members'); }
+
+function editMember(id) {
+  const x = db.members.find(a => a.id === id); if (!x) return;
+  const old = { install: x.install, prize: x.prize, due: x.due, drawDate: x.drawDate };
+  const a = prompt('नई मासिक किस्त', x.install); if (a === null) return;
+  const p = prompt('नई विजेता राशि', x.prize); if (p === null) return;
+  const d = prompt('किस्त जमा तारीख (1-28)', x.due); if (d === null) return;
+  const dr = prompt('टोकन ड्रॉ तारीख (1-28)', x.drawDate); if (dr === null) return;
+  const reason = prompt('बदलाव का कारण (जरूरी)'); if (!reason?.trim()) return alert('बदलाव का कारण लिखना जरूरी है।');
+  if (+a <= 0 || +p < 0 || !Number.isInteger(+d) || +d < 1 || +d > 28 || !Number.isInteger(+dr) || +dr < 1 || +dr > 28)
+    return alert('दी गई राशि या तारीख सही नहीं है।');
+  x.install = +a; x.prize = +p; x.due = +d; x.drawDate = +dr;
+  log('सदस्य विवरण बदला', { name: x.name, old, new: { install: x.install, prize: x.prize, due: x.due, drawDate: x.drawDate }, reason: reason.trim() });
+  save(); go('members');
+}
+
+function plans(v) {
+  let groups = {};
+  db.members.filter(x => x.status === 'स्वीकृत').forEach(x => (groups[x.install] ??= []).push(x));
+  v.innerHTML = `<div class="card"><h2>किस्त के अनुसार अलग-अलग सूची</h2>${Object.keys(groups).length ? Object.entries(groups).sort((a, b) => a[0] - b[0]).map(([n, a]) => `<h3>${money(n)} मासिक किस्त — ${a.length} सदस्य</h3><p>${a.map(x => safeText(x.name) + ' (' + money(x.prize) + ', किस्त ' + x.due + ', ड्रॉ ' + x.drawDate + ')').join(' • ')}</p>`).join('') : 'अभी स्वीकृत सदस्य नहीं हैं।'}</div>`;
+}
+
+function payment(v) {
+  const x = member();
+  const m = month();
+  const isPaid = x.paid && x.paid[m];
+  const pending = x.pendingPayments && x.pendingPayments[m];
+  const amt = Number(x.install || 0);
+  const upiLink = `upi://pay?pa=${encodeURIComponent(ADMIN_UPI_ID)}&pn=${encodeURIComponent(ADMIN_UPI_NAME)}&am=${amt}&cu=INR&tn=${encodeURIComponent('Kisht ' + m + ' ' + x.name)}`;
+
+  if (isPaid) {
+    v.innerHTML = `
+      <div class="card">
+        <h2>मासिक किस्त भुगतान (${m})</h2>
+        <div class="badge b-ok" style="display:inline-block;padding:10px 14px;font-size:14px">
+          ✅ इस माह की किस्त ${money(amt)} जमा हो चुकी है।<br>रसीद: ${safeText(isPaid.receipt)}
+        </div>
+      </div>`;
+    return;
+  }
+
+  v.innerHTML = `
+    <div class="card">
+      <h2>मासिक किस्त भुगतान (${m})</h2>
+      ${pending ? `<div class="notice">आपने इस माह का UTR नंबर <b>${safeText(pending.utr)}</b> भेज दिया है। एडमिन की जाँच के बाद किस्त जमा हो जाएगी।</div>` : ''}
+      <div class="upi-box">
+        <div style="font-size:14px;color:#5c3a14">जमा करने योग्य राशि</div>
+        <div style="font-size:28px;font-weight:800;color:#a63e06;margin:4px 0">${money(amt)}</div>
+        <div style="font-size:13px;color:#555;margin-bottom:6px">UPI ID: <b>${ADMIN_UPI_ID}</b></div>
+        <a href="${upiLink}" class="upi-btn">PhonePe / GPay / Paytm से भरें</a>
+        <div class="muted" style="margin-top:8px">पेमेंट करने के बाद नीचे 12 अंकों का UTR / रेफरेंस नंबर डालें:</div>
+        <input id="utrInput" placeholder="उदा. 435612345678" style="max-width:260px;margin:8px auto;display:block;text-align:center">
+        <button class="green" onclick="submitUpiPayment()">भुगतान की सूचना भेजें</button>
+      </div>
+    </div>`;
+}
+
+function submitUpiPayment() {
+  const x = member();
+  const utr = (document.getElementById('utrInput').value || '').trim();
+  if (utr.length < 8) return alert('कृपया पेमेंट के बाद मिला सही UTR / ट्रांज़ैक्शन नंबर डालें।');
+  const m = month();
+  if (!x.pendingPayments) x.pendingPayments = {};
+  x.pendingPayments[m] = { utr, amount: x.install, date: new Date().toLocaleDateString('hi-IN') };
+  log('सदस्य ने UTR भेजा', { member: x.name, utr, amount: x.install });
+  save();
+  alert('धन्यवाद! आपका UTR नंबर (' + utr + ') एडमिन को भेज दिया गया है। जाँच के बाद किस्त जमा हो जाएगी।');
+  payment(document.getElementById('view'));
+}
+
+function paymentReport(v) {
+  const x = member(),
+        paidMonths = Object.keys(x.paid || {}).sort(),
+        totalPaid = paidMonths.reduce((sum, k) => sum + (x.paid[k]?.amount || 0), 0),
+        totalExpected = x.install * 12,
+        remaining = Math.max(0, totalExpected - totalPaid),
+        win = db.draws.find(d => d.id === x.id),
+        maturity = win ? x.prize : x.prize + 5000;
+  const now = new Date(),
+        months = Array.from({ length: 12 }, (_, i) => {
+          const d = new Date(now.getFullYear(), now.getMonth() - 11 + i, 1);
+          return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+        });
+  const status = win ? 'टोकन विजेता' : 'ड्रॉ/अवधि पूरी होने की प्रतीक्षा';
+  v.innerHTML = `<div class="card"><h2>मेरी भुगतान एवं वापसी रिपोर्ट</h2><div class="grid"><div class="stat"><b>${money(totalPaid)}</b>अब तक जमा</div><div class="stat"><b>${money(remaining)}</b>12 किस्तों में शेष</div><div class="stat"><b>${money(totalExpected)}</b>12 माह का कुल योगदान</div><div class="stat"><b>${money(maturity)}</b>प्रस्तावित वापसी</div></div><p><b>स्थिति:</b> <span class="pill">${status}</span></p><h3>पिछले 12 महीनों का किस्त रिकॉर्ड</h3><table><tr><th>माह</th><th>जमा राशि</th><th>तरीका</th><th>रसीद/स्थिति</th></tr>${months.map(k => { const r = x.paid[k]; return `<tr><td>${k}</td><td>${r ? money(r.amount) : '—'}</td><td>${r ? safeText(r.mode) : '—'}</td><td>${r ? safeText(r.receipt) : 'रिकॉर्ड में जमा नहीं'}</td></tr>`; }).join('')}</table></div>`;
+}
+
+function draw(v) {
+  let admin = user.role === 'admin';
+  let pool = admin ? db.members.filter(x => x.status === 'स्वीकृत') : [member()];
+  let groups = {};
+  pool.forEach(x => { let k = x.install + '|' + x.drawDate; (groups[k] ??= []).push(x); });
+  v.innerHTML = `<div class="card"><h2>टोकन ड्रॉ</h2><div class="notice">केवल संबंधित माह की किस्त जमा करने वाले सदस्य पात्र होंगे। ड्रॉ एक बार रिकॉर्ड होने के बाद लॉक रहेगा।</div>${Object.entries(groups).map(([k, a]) => {
+    let [inst, date] = k.split('|'),
+        eligible = a.filter(x => x.paid[month()]),
+        key = month() + '-' + inst + '-' + date,
+        done = db.draws.find(x => x.key === key);
+    if (!admin && !eligible.some(x => x.id === member().id))
+      return `<p>${money(inst)} समूह: आपकी किस्त जमा होने पर पात्रता मिलेगी।</p>`;
+    return `<div class="card"><b>${money(inst)} समूह • ड्रॉ तारीख ${date}</b><p>कुल सदस्य ${a.length} | पात्र ${eligible.length}</p>${done ? `<p class="ok">ड्रॉ पूरा और लॉक। विजेता: ${safeText(done.name)} — ${money(done.prize)}</p>` : admin ? `<button class="green" onclick="runDraw('${key}',${inst},${date})" ${eligible.length ? '' : 'disabled'}>ड्रॉ चलाएँ</button>` : 'ड्रॉ अभी नहीं हुआ।'}</div>`;
+  }).join('') || 'कोई स्वीकृत सदस्य नहीं।'}</div>`;
+}
+
+function runDraw(key, inst, date) {
+  if (db.draws.some(x => x.key === key)) return alert('यह ड्रॉ पहले हो चुका है।');
+  let eligible = db.members.filter(x => x.status === 'स्वीकृत' && x.install == inst && x.drawDate == date && x.paid[month()]);
+  if (!eligible.length) return alert('कोई पात्र सदस्य नहीं।');
+  if (!confirm(eligible.length + ' पात्र सदस्यों में से ड्रॉ चलाएँ? यह लॉक हो जाएगा।')) return;
+  let w = eligible[Math.floor(Math.random() * eligible.length)];
+  db.draws.push({ key, name: w.name, id: w.id, prize: w.prize, at: new Date().toISOString() });
+  log('ड्रॉ: ' + money(inst) + ' समूह विजेता ' + w.name);
+  save();
+  alert('विजेता: ' + w.name + ' | राशि ' + money(w.prize));
+  go('draw');
+}
+
+function loans(v) {
+  let isAdmin = user.role === 'admin', list = isAdmin ? db.loans : db.loans.filter(x => x.memberId === user.id);
+  v.innerHTML = `<div class="card"><h2>लोन सेक्शन</h2><p>डिफॉल्ट शर्त: अधिकतम ₹60,000 • ब्याज 2% प्रतिमाह (₹100 पर ₹2)</p>${!isAdmin ? `<label>लोन राशि (अधिकतम ₹60,000)</label><input id="loanAmount" type="number" max="60000" value="20000"><label>लोन का उद्देश्य</label><input id="loanPurpose"><button onclick="applyLoan()">लोन आवेदन भेजें</button>` : ''}<h3>लोन रिकॉर्ड</h3>${list.length ? `<table><tr><th>सदस्य</th><th>राशि</th><th>ब्याज/माह</th><th>स्थिति</th><th>कार्य</th></tr>${list.map(x => `<tr><td>${safeText(x.name)}</td><td>${money(x.amount)}</td><td>${money(x.amount * .02)}</td><td>${safeText(x.status)}</td><td>${isAdmin && x.status === 'लंबित' ? `<button class="green" onclick="loanApprove(${x.id})">मंजूर</button><button class="red" onclick="loanReject(${x.id})">रिजेक्ट</button>` : ''}</td></tr>`).join('')}</table>` : 'कोई आवेदन नहीं।'}</div>`;
+}
+
+function applyLoan() {
+  const a = Number(document.getElementById('loanAmount').value), purpose = document.getElementById('loanPurpose').value.trim();
+  if (a < 1 || a > 60000) return alert('राशि ₹1 से ₹60,000 के बीच रखें।');
+  const x = { id: Date.now(), memberId: user.id, name: member().name, amount: a, purpose, status: 'लंबित', created: new Date().toISOString() };
+  db.loans.push(x); log('लोन आवेदन', { member: x.name, amount: a, purpose }); save(); alert('आवेदन भेज दिया गया।'); go('loans');
+}
+function loanApprove(id) { let x = db.loans.find(a => a.id === id); if (!x) return; x.status = 'मंजूर'; x.approvedAt = new Date().toISOString(); log('लोन मंजूर', { member: x.name, amount: x.amount }); save(); go('loans'); }
+function loanReject(id) { let x = db.loans.find(a => a.id === id); if (!x) return; x.status = 'रिजेक्ट'; log('लोन रिजेक्ट', { member: x.name, amount: x.amount }); save(); go('loans'); }
+
+function settings(v) {
+  v.innerHTML = `<div class="card"><h2>समिति सेटिंग</h2><div class="row"><div><label>अधिकतम सदस्य संख्या</label><input id="smax" type="number" value="${db.settings.max}"></div><div><label>डिफॉल्ट किस्त तारीख</label><input id="sdue" type="number" value="${db.settings.defaultDue}"></div></div><label>नियम एवं शर्तें</label><textarea id="sterms" rows="4">${db.settings.terms}</textarea><label>नया एडमिन पासवर्ड</label><input id="spass" type="password" placeholder="खाली छोड़ें तो पुराना रहेगा"><button class="green" onclick="saveSettings()">सेटिंग सेव करें</button><hr><h2>बैकअप</h2><button class="light" onclick="backup()">JSON बैकअप डाउनलोड</button><button class="light" onclick="exportCSV()">सदस्य CSV डाउनलोड</button><div class="notice">सदस्य-विशेष किस्त, विजेता राशि, किस्त तारीख और ड्रॉ तारीख सदस्य सूची के “बदलें” विकल्प से सेट करें।</div></div>`;
+}
+
+function saveSettings() {
+  const max = Number(document.getElementById('smax').value),
+        due = Number(document.getElementById('sdue').value),
+        terms = document.getElementById('sterms').value,
+        pass = document.getElementById('spass').value;
+  if (!Number.isInteger(max) || max < db.members.length || max < 1 || !Number.isInteger(due) || due < 1 || due > 28)
+    return alert('सदस्य सीमा या तारीख सही भरें।');
+  const old = { max: db.settings.max, defaultDue: db.settings.defaultDue, terms: db.settings.terms };
+  db.settings.max = max; db.settings.defaultDue = due; db.settings.terms = terms;
+  if (pass) db.settings.adminPass = pass;
+  log('समिति सेटिंग बदली', { old, new: { max, defaultDue: due, terms }, passwordChanged: !!pass });
+  save(); alert('सेटिंग सेव हो गई।'); go('settings');
+}
+
+function logs(v) {
+  v.innerHTML = `<div class="card"><h2>ऑडिट लॉग</h2><div class="notice">यह लॉग इसी ब्राउज़र में सेव होता है। नियमित JSON बैकअप लें।</div>${db.logs.length ? '<table><tr><th>समय</th><th>किसने</th><th>कार्य</th><th>विवरण</th></tr>' + db.logs.map(x => `<tr><td>${safeText(x.at ? new Date(x.at).toLocaleString('hi-IN') : x)}</td><td>${safeText(x.actor || 'पुराना रिकॉर्ड')}</td><td>${safeText(x.action || '')}</td><td>${safeText(JSON.stringify(x.details || {}))}</td></tr>`).join('') + '</table>' : 'अभी कोई बदलाव दर्ज नहीं है।'}</div>`;
+}
+
+function backup() {
+  let b = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }), a = document.createElement('a');
+  a.href = URL.createObjectURL(b); a.download = 'shree-sitaram-backup.json'; a.click(); URL.revokeObjectURL(a.href);
+}
+function exportCSV() {
+  let rows = [['नाम', 'मोबाइल', 'किस्त', 'विजेता राशि', 'किस्त तारीख', 'ड्रॉ तारीख', 'स्थिति'], ...db.members.map(x => [x.name, x.mobile, x.install, x.prize, x.due, x.drawDate, x.status])];
+  let csv = '\ufeff' + rows.map(r => r.map(z => '"' + String(z).replaceAll('"', '""') + '"').join(',')).join('\n');
+  let a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'shree-sitaram-members.csv'; a.click();
+}
+
+db.logs = (db.logs || []).map(x => typeof x === 'string' ? { at: new Date().toISOString(), actor: 'पुराना रिकॉर्ड', action: x, details: {} } : x);
+db.members = (db.members || []).map(x => ({ ...x, paid: x.paid || {}, pendingPayments: x.pendingPayments || {}, status: x.status || 'लंबित' }));
+db.loans = db.loans || [];
+db.draws = db.draws || [];
+save();
+</script>
+</body>
+</html>
