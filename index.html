@@ -1,5 +1,7 @@
 <!doctype html>
 <html lang="hi">
+
+
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#b94b08">
@@ -18,7 +20,13 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px
 .stat{background:#fff4dc;border-radius:12px;padding:12px;text-align:center}.stat b{display:block;font-size:22px;color:#a63e06}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.notice{background:#fff6dd;border-left:4px solid var(--gold);padding:10px;border-radius:8px;font-size:13px}.actions{white-space:nowrap}
 footer{text-align:center;color:#8b765c;font-size:12px;margin:20px}
 </style>
+
+<!-- Firebase App और Authentication -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 </head>
+
+
 <body>
 <header><div class="logo">🙏</div><h1>श्री सीताराम बचत समूह</h1><small>सदस्य • किस्त • भुगतान रिपोर्ट • टोकन ड्रॉ • लोन प्रबंधन</small></header>
 <main>
@@ -30,6 +38,9 @@ footer{text-align:center;color:#8b765c;font-size:12px;margin:20px}
 </div>
 <div id="adminPassWrap"><label>एडमिन पासवर्ड (डेमो)</label><input id="adminPass" type="password" placeholder="डेमो पासवर्ड: 1234"></div>
 <button onclick="loginNow()">लॉगिन करें</button>
+<div id="recaptcha-container"></div>
+
+
 <button class="light" onclick="showReg()">नया सदस्य पंजीकरण</button>
 <div class="muted">डेमो में OTP की जगह मोबाइल नंबर से प्रवेश है। वास्तविक OTP सर्वर/Firebase जोड़ने के बाद सक्रिय होगा।</div>
 <div id="reg" class="hidden">
@@ -54,9 +65,129 @@ let user=null,tab='dashboard';
 function save(){try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch(e){alert('इस ब्राउज़र में जगह कम है या सेविंग बंद है। कृपया बैकअप लें।');return false}}
 function log(action,details={}){db.logs.unshift({at:new Date().toISOString(),actor:user?.role==='admin'?'एडमिन':(member()?.name||'सिस्टम'),action,details});save()}
 function safeText(value){return String(value??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]))}
+const firebaseConfig = {
+  apiKey: "AIzaSyC0t40PsxOyyzV0uUv1PdUwGdANEMj1wnY",
+  authDomain: "shri-sitaram-bachat.firebaseapp.com",
+  projectId: "shri-sitaram-bachat",
+  storageBucket: "shri-sitaram-bachat.firebasestorage.app",
+  messagingSenderId: "326305815168",
+  appId: "1:326305815168:web:0450c34e7ff45825aa2465",
+  measurementId: "G-SJM75H8YVD"
+};
+
+if (!firebase.apps.length) {
+  firebase.initializeApp(firebaseConfig);
+}
+const auth = firebase.auth();
+auth.languageCode = 'hi';
+
+let confirmationResultGlobal = null;
+
+function sendRealOTP(mobileNumber) {
+  const cleanPhone = String(mobileNumber || '').replace(/\D/g, '').slice(-10);
+  if (cleanPhone.length !== 10) {
+    alert("कृपया सही 10 अंकों का मोबाइल नंबर डालें।");
+    return;
+  }
+  const fullPhone = "+91" + cleanPhone;
+  if (!window.recaptchaVerifier) {
+    window.recaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', {
+      size: 'invisible'
+    });
+  }
+  auth.signInWithPhoneNumber(fullPhone, window.recaptchaVerifier)
+    .then((confirmationResult) => {
+      confirmationResultGlobal = confirmationResult;
+      alert("OTP आपके नंबर " + fullPhone + " पर भेज दिया गया है।");
+    })
+    .catch((error) => {
+      console.error("OTP Error:", error);
+      alert("OTP भेजने में दिक्कत आई: " + error.message);
+    });
+}
+
+function verifyRealOTP(otpCode) {
+  if (!confirmationResultGlobal) {
+    alert("कृपया पहले OTP भेजें।");
+    return;
+  }
+  confirmationResultGlobal.confirm(otpCode)
+    .then(() => {
+      alert("OTP सत्यापन सफल!");
+      openApp();
+    })
+    .catch(() => {
+      alert("गलत OTP या समय समाप्त हो गया। कृपया दोबारा जांचें।");
+    });
+}
+
 function money(n){return '₹'+Number(n||0).toLocaleString('en-IN')}
 function showReg(){document.getElementById('reg').classList.toggle('hidden')}
-function loginNow(){const role=document.getElementById('role').value,m=document.getElementById('mobile').value.trim();if(role==='admin'){if(document.getElementById('adminPass').value!==db.settings.adminPass){alert('पासवर्ड गलत है। डेमो पासवर्ड 1234 है (यदि बदला नहीं है)।');return}user={role:'admin'};}else{if(!/^\d{10}$/.test(m)){alert('सदस्य लॉगिन के लिए 10 अंकों का वही मोबाइल नंबर डालें जिससे रजिस्ट्रेशन किया था।');return}const x=db.members.find(a=>a.mobile===m);if(!x){alert('यह मोबाइल नंबर सदस्य सूची में नहीं मिला। पहले पंजीकरण करें।');return}if(x.status!=='स्वीकृत'){alert('आपका पंजीकरण अभी एडमिन की मंजूरी की प्रतीक्षा में है।');return}user={role:'member',id:x.id};}openApp();}
+let pendingMemberUser = null;
+
+function loginNow() {
+  const role = document.getElementById('role').value;
+  const m = document.getElementById('mobile').value.trim();
+
+  if (role === 'admin') {
+    if (document.getElementById('adminPass').value !== db.settings.adminPass) {
+      alert('पासवर्ड गलत है।');
+      return;
+    }
+    user = { role: 'admin' };
+    openApp();
+    return;
+  }
+
+  // सदस्य लॉगिन के लिए जांच
+  if (!/^\d{10}$/.test(m)) {
+    alert('सदस्य लॉगिन के लिए 10 अंकों का वही मोबाइल नंबर डालें जिससे रजिस्ट्रेशन किया था।');
+    return;
+  }
+  const x = db.members.find(a => a.mobile === m);
+  if (!x) {
+    alert('यह मोबाइल नंबर सदस्य सूची में नहीं मिला। पहले पंजीकरण करें।');
+    return;
+  }
+  if (x.status !== 'स्वीकृत') {
+    alert('आपका पंजीकरण अभी एडमिन की मंजूरी की प्रतीक्षा में है।');
+    return;
+  }
+
+  // असली OTP भेजें
+  pendingMemberUser = { role: 'member', id: x.id };
+  const fullPhone = "+91" + m;
+
+  if (!window.recaptchaVerifier) {
+    window.recaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', {
+      size: 'invisible'
+    });
+  }
+
+  auth.signInWithPhoneNumber(fullPhone, window.recaptchaVerifier)
+    .then((confirmationResult) => {
+      confirmationResultGlobal = confirmationResult;
+      const otpCode = prompt("आपके नंबर " + fullPhone + " पर आया 6 अंकों का OTP डालें:");
+      if (!otpCode) {
+        alert("लॉगिन रद्द कर दिया गया।");
+        return;
+      }
+      return confirmationResult.confirm(otpCode.trim());
+    })
+    .then((result) => {
+      if (result && pendingMemberUser) {
+        user = pendingMemberUser;
+        pendingMemberUser = null;
+        alert("OTP सत्यापन सफल! लॉगिन हो गया।");
+        openApp();
+      }
+    })
+    .catch((error) => {
+      console.error("OTP Error:", error);
+      alert("OTP भेजने या जांचने में दिक्कत आई: " + error.message);
+    });
+}
+
 function register(){let name=rname.value.trim(),mobile=rmobile.value.trim();if(!name||!/^\d{10}$/.test(mobile)||!termsok.checked)return alert('नाम, सही मोबाइल नंबर और नियमों की स्वीकृति जरूरी है।');if(db.members.length>=db.settings.max)return alert('सदस्य सीमा पूरी हो गई है।');if(db.members.some(x=>x.mobile===mobile))return alert('यह मोबाइल पहले से दर्ज है।');let x={id:Date.now(),name,mobile,install:+rinstall.value||5000,prize:+rprize.value||60000,due:+rdue.value||5,drawDate:+rdraw.value||10,status:'लंबित',paid:{},paidOverride:{},created:new Date().toISOString()};db.members.push(x);log('नया पंजीकरण: '+name);alert('पंजीकरण एडमिन की मंजूरी के लिए भेज दिया गया।');document.getElementById('reg').classList.add('hidden');save();}
 function logout(){user=null;document.getElementById('app').classList.add('hidden');document.getElementById('login').classList.remove('hidden');document.getElementById('adminPass').value='';document.getElementById('mobile').value=''}
 function openApp(){login.classList.add('hidden');app.classList.remove('hidden');welcome.textContent=user.role==='admin'?'एडमिन पैनल':'नमस्ते, '+member().name;subtitle.textContent=user.role==='admin'?'समिति प्रबंधन एवं सेटिंग':'आपका सदस्य डैशबोर्ड';let names=user.role==='admin'?['dashboard','members','plans','draw','loans','settings','logs']:['dashboard','payment','report','draw','loans'];let labels={dashboard:'डैशबोर्ड',members:'सदस्य',plans:'किस्त/राशि',draw:'टोकन ड्रॉ',loans:'लोन',settings:'सेटिंग',logs:'ऑडिट लॉग',payment:'किस्त जमा',report:'मेरी भुगतान रिपोर्ट'};tabs.innerHTML=names.map(n=>`<button class="${n===tab?'green':'light'}" onclick="go('${n}')">${labels[n]}</button>`).join('');go('dashboard')}
