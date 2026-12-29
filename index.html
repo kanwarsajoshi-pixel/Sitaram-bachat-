@@ -922,59 +922,37 @@
             const hasActiveLoan = member.loanAmount > 0 && member.interestActive;
             const monthlyInt = hasActiveLoan ? Math.round((member.loanAmount * s.interestRate) / 100) : 0;
             const lateInfo = getAutoLateInfo(member);
-            const totalDue = s.installmentAmount + monthlyInt + lateInfo.penalty;
+            const totalDue = Number(s.installmentAmount || 0) + monthlyInt + Number(lateInfo.penalty || 0);
             const cleanPhone = String(member.phone || '').replace(/\D/g, '').slice(-10);
-            const targetPhone = cleanPhone.length === 10 ? '91' + cleanPhone : cleanPhone;
-
-               const META_PHONE_NUMBER_ID = '1584919921360779';
-   
-            const META_ACCESS_TOKEN = 'EAAaUvU5xuE0BTUKm68ydE8hu5EfirsabbrmVO4yaKOZAC2qzqxkvszhsZAkE1cP221ifZBJGO4AsUSfxuzdYqeaBthU4buZAUZAzgDjFHmWnESDjQBPVsr1WTJDXUbzEG8f9zAa04Jcvv2OV4dZC1chxTSxzH9thgWZB3xUM0DnZBCLsWXIVIa3oaVxXah9f4wZDZD';
-
-            showToast(`${member.name} को WhatsApp रिमाइंडर भेजा जा रहा है...`);
-
-            try {
-                const res = await fetch(`https://graph.facebook.com/v20.0/${META_PHONE_NUMBER_ID}/messages`, {
-                    method: 'POST',
-                    headers: {
-                        'Authorization': `Bearer ${META_ACCESS_TOKEN}`,
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        messaging_product: 'whatsapp',
-                        to: targetPhone,
-                        type: 'template',
-                        template: {
-                            name: 'kisht_reminder',
-                            language: { code: 'hi' },
-                            components: [{
-                                type: 'body',
-                                parameters: [
-{ type: 'text', text: String(member.name || 'सदस्य') },
-{ type: 'text', text: String(member.tokenNo || '-') },
-{ type: 'text', text: String(s.activeMonth || 1) },
-{ type: 'text', text: String(s.installmentAmount || 0) },
-{ type: 'text', text: String(s.drawDay || '-') }
-
-]
-
-                            }]
-                        }
-                    })
-                });
-                const data = await res.json();
-
-
-                if (res.ok) {
-                    showToast(`✅ ${member.name} को ऑटोमैटिक WhatsApp मैसेज चला गया!`);
-                    return;
-                }
-            } catch (e) {
-                console.warn('Meta API त्रुटि:', e);
-                alert("एरर: " + e.message);
+            if (cleanPhone.length !== 10) {
+                showToast('इस सदस्य का मोबाइल नंबर सही नहीं है।');
+                return;
             }
 
-
-            
+            showToast(`${member.name} को WhatsApp रिमाइंडर भेजा जा रहा है...`);
+            try {
+                const res = await fetch('/.netlify/functions/send-whatsapp', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        phone: cleanPhone,
+                        templateName: 'kisht_reminder',
+                        parameters: [
+                            String(member.name || 'सदस्य'),
+                            String(member.tokenNo || '-'),
+                            String(s.activeMonth || 1),
+                            String(totalDue || 0),
+                            String(s.drawDay || '-')
+                        ]
+                    })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || !data.success) throw new Error(data.error || 'WhatsApp मैसेज नहीं भेजा जा सका।');
+                showToast(`✅ ${member.name} को WhatsApp मैसेज भेज दिया गया!`);
+            } catch (e) {
+                console.warn('WhatsApp भेजने में त्रुटि:', e);
+                showToast(`⚠️ WhatsApp मैसेज नहीं भेजा गया: ${e.message}`);
+            }
         }
 
         async function checkAutoScheduledReminders() {
@@ -1076,43 +1054,23 @@
         }
 
                    // विजेता को Meta WhatsApp API से बधाई मैसेज भेजने का फ़ंक्शन
-        async function sendMetaWinnerMessage(toPhone, winnerName, activeMo, tokenNo, fallbackText) {
-            const META_PHONE_NUMBER_ID = '1584919921360779';
-            const META_ACCESS_TOKEN = 'EAAaUvU5xuE0BTUKm68ydE8hu5EfirsabbrmVO4yaKOZAC2qzqxkvszhsZAkE1cP221ifZBJGO4AsUSfxuzdYqeaBthU4buZAUZAzgDjFHmWnESDjQBPVsr1WTJDXUbzEG8f9zAa04Jcvv2OV4dZC1chxTSxzH9thgWZB3xUM0DnZBCLsWXIVIa3oaVxXah9f4wZDZD';
-            
-
-            const res = await fetch(`https://graph.facebook.com/v20.0/${META_PHONE_NUMBER_ID}/messages`, {
+        async function sendMetaWinnerMessage(toPhone, winnerName, activeMo, tokenNo) {
+            const phoneDigits = String(toPhone || '').replace(/\D/g, '').slice(-10);
+            if (phoneDigits.length !== 10) throw new Error('विजेता का मोबाइल नंबर सही नहीं है।');
+            const res = await fetch('/.netlify/functions/send-whatsapp', {
                 method: 'POST',
-                headers: {
-                    'Authorization': `Bearer ${META_ACCESS_TOKEN}`,
-                    'Content-Type': 'application/json'
-                },
+                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                    messaging_product: 'whatsapp',
-                    to: toPhone,
-                    type: 'template',
-                    template: {
-                        name: 'token_winner',
-                        language: { code: 'hi' },
-                        components: [{
-                            type: 'body',
-                            parameters: [
-                                { type: 'text', text: String(winnerName) },
-                                { type: 'text', text: String(activeMo) },
-                                { type: 'text', text: String(tokenNo) }
-                            ]
-                        }]
-                    }
+                    phone: phoneDigits,
+                    templateName: 'token_winner',
+                    parameters: [String(winnerName), String(activeMo), String(tokenNo)]
                 })
             });
-
-            if (!res.ok) {
-                const errData = await res.json().catch(() => ({}));
-                throw new Error(errData.error?.message || 'Winner template send failed');
-            }
-            return res.json();
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.success) throw new Error(data.error || 'बधाई मैसेज नहीं भेजा जा सका।');
+            return data;
         }
-     
+
         function runTokenDraw() {
             const activeMo = Number(appState.settings.activeMonth || 1);
             const monthlyAmt = Number(appState.settings.monthlyAmount || 5000);
@@ -1170,8 +1128,7 @@
             const winPhoneRaw = String(winner.phone || '').replace(/\D/g, '').slice(-10);
             if (winPhoneRaw.length === 10) {
                 const winPhone = '91' + winPhoneRaw;
-                const winText = `🎉 हार्दिक बधाई ${winner.name} जी! श्री सीताराम बचत एवं सहायता समूह के माह ${activeMo} के टोकन ड्रॉ में आपका टोकन #${winner.tokenNo} निकला है।`;
-                sendMetaWinnerMessage(winPhone, winner.name, activeMo, winner.tokenNo, winText)
+                sendMetaWinnerMessage(winPhone, winner.name, activeMo, winner.tokenNo)
                     .then(() => showToast(`✅ विजेता ${winner.name} को बधाई मैसेज भेज दिया गया!`))
                     .catch((err) => {
                         console.warn('Winner msg error:', err);
