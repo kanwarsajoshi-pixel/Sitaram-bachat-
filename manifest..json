@@ -1,0 +1,15 @@
+{
+  "name": "श्री सीताराम बचत समूह",
+  "short_name": "सीताराम बचत",
+  "start_url": "./bachat.html",
+  "display": "standalone",
+  "background_color": "#fff8e9",
+  "theme_color": "#b94b08",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2830/2830284.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
