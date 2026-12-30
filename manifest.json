@@ -1,7 +1,9 @@
 {
   "name": "श्री सीताराम बचत समूह",
   "short_name": "सीताराम बचत",
-  "start_url": "./bachat.html",
+     "start_url": "./index.html",
+   
+
   "display": "standalone",
   "background_color": "#fff8e9",
   "theme_color": "#b94b08",
