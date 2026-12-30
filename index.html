@@ -580,7 +580,8 @@ function renderMemberTable() {
           <button class="red" onclick="deleteMember('${x.id}')">हटाएँ</button>
         </div>
       </div>`;
-  }).join('');
+  }).join('');}
+
   function viewMemberDetails(id) {
   const x = db.members.find(a => String(a.id) === String(id));
   if (!x) return;
