@@ -582,7 +582,7 @@ function renderMemberTable() {
       </div>`;
   }).join('');}
 
-  function viewMemberDetails(id) {
+   function viewMemberDetails(id) {
   const x = db.members.find(a => String(a.id) === String(id));
   if (!x) return;
 
@@ -597,10 +597,12 @@ function renderMemberTable() {
 
     let statusBadge = '<span style="color:#b91c1c;font-weight:700">बकाया</span>';
     let dateText = '-';
+    let actionBtn = `<button class="green" style="padding:4px 8px;font-size:11px;margin:0" onclick="markInstallmentPaid('${x.id}', ${m})">✅ जमा करें</button>`;
 
     if (paidInfo) {
       totalPaid += Number(x.install || 0);
       statusBadge = '<span style="color:#15803d;font-weight:700">✅ जमा</span>';
+      actionBtn = '<span style="color:#15803d;font-size:12px">हो गया</span>';
       if (typeof paidInfo === 'object' && paidInfo.date) {
         dateText = new Date(paidInfo.date).toLocaleDateString('hi-IN');
       } else if (typeof paidInfo === 'string') {
@@ -609,7 +611,8 @@ function renderMemberTable() {
         dateText = 'दर्ज';
       }
     } else if (pendingInfo) {
-      statusBadge = '<span style="color:#b45309;font-weight:700">⏳ लंबित (अप्रूवल बाकी)</span>';
+      statusBadge = '<span style="color:#b45309;font-weight:700">⏳ लंबित</span>';
+      actionBtn = `<button class="green" style="padding:4px 8px;font-size:11px;margin:0" onclick="markInstallmentPaid('${x.id}', ${m})">अप्रूव करें</button>`;
       if (typeof pendingInfo === 'object' && pendingInfo.date) {
         dateText = new Date(pendingInfo.date).toLocaleDateString('hi-IN');
       }
@@ -620,7 +623,7 @@ function renderMemberTable() {
         <td style="padding:8px;border-bottom:1px solid #f1e4c9;font-weight:600">माह ${m}</td>
         <td style="padding:8px;border-bottom:1px solid #f1e4c9">${statusBadge}</td>
         <td style="padding:8px;border-bottom:1px solid #f1e4c9;color:#555">${dateText}</td>
-        <td style="padding:8px;border-bottom:1px solid #f1e4c9;text-align:right">${money(x.install)}</td>
+        <td style="padding:8px;border-bottom:1px solid #f1e4c9;text-align:right">${actionBtn}</td>
       </tr>`;
   }
 
@@ -645,7 +648,7 @@ function renderMemberTable() {
             <th style="padding:8px">माह</th>
             <th style="padding:8px">स्थिति</th>
             <th style="padding:8px">जमा तारीख</th>
-            <th style="padding:8px;text-align:right">राशि</th>
+            <th style="padding:8px;text-align:right">कार्रवाई</th>
           </tr>
         </thead>
         <tbody>${rowsHtml}</tbody>
@@ -654,6 +657,37 @@ function renderMemberTable() {
   modal.addEventListener('click', (e) => { if (e.target === modal) modal.remove(); });
   document.body.appendChild(modal);
 }
+
+async function markInstallmentPaid(id, m) {
+  if (!requireAdmin()) return;
+  const x = db.members.find(a => String(a.id) === String(id));
+  if (!x) return;
+
+  const key = String(m);
+  if (!x.paid) x.paid = {};
+  const todayIso = new Date().toISOString();
+  x.paid[key] = { date: todayIso, amount: Number(x.install || 0), by: 'admin' };
+
+  if (x.pendingPayments && x.pendingPayments[key]) {
+    delete x.pendingPayments[key];
+  }
+
+  try {
+    await fsDb.collection('members').doc(String(x.id)).update({
+      paid: x.paid,
+      pendingPayments: x.pendingPayments || {}
+    });
+    if (typeof addLog === 'function') {
+      await addLog('किस्त जमा', { name: x.name, month: m, amount: x.install });
+    }
+    viewMemberDetails(x.id);
+    if (typeof renderMemberTable === 'function') renderMemberTable();
+  } catch (e) {
+    console.error('Payment update error:', e);
+    alert('किस्त सेव करने में दिक्कत आई: ' + e.message);
+  }
+}
+
 
 
 async function approve(id) {
