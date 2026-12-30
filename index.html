@@ -536,7 +536,7 @@ async function addMemberByAdmin() {
 }
 
 function renderMemberTable() {
-  const f = document.getElementById('filter').value,
+  const f = document.getElementById('filter').value;
           const s = document.getElementById('statusFilter')?.value || '';
   const q = (document.getElementById('memberSearch')?.value || '').trim().toLowerCase();
   const arr = db.members.filter(x => {
