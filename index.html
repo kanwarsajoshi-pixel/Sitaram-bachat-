@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#b94b08">
+  <link rel="manifest" href="manifest.json">
+  
 <title>श्री सीताराम बचत समूह</title>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -841,7 +843,10 @@ function exportCSV() {
   const rows = [['नाम', 'मोबाइल', 'किस्त', 'विजेता राशि', 'किस्त तारीख', 'ड्रॉ तारीख', 'स्थिति'], ...db.members.map(x => [x.name, x.mobile, x.install, x.prize, x.due, x.drawDate, x.status])];
   const csv = '\ufeff' + rows.map(r => r.map(z => '"' + String(z).replaceAll('"', '""') + '"').join(',')).join('\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'shree-sitaram-members.csv'; a.click();
+}if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
 }
+  
 </script>
 </body>
 </html>
